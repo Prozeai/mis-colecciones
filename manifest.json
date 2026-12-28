@@ -1,0 +1,16 @@
+{
+ "name": "Mis colecciones",
+ "short_name": "Mis colecciones",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#12132b",
+ "theme_color": "#cf1520",
+ "icons": [
+  {
+   "src": "icono.png",
+   "sizes": "256x256",
+   "type": "image/png"
+  }
+ ]
+}
