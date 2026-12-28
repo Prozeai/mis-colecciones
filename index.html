@@ -76,6 +76,7 @@ footer a,dialog a{color:var(--got)}
 </style>
 <div class="tools"><div class="w"><div class="sets" id="sets" role="group" aria-label="Series"></div>
 <div class="row"><input id="q" type="search" placeholder="Buscar por nombre o número" aria-label="Buscar">
+<button id="fo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Agregar con foto</button>
 <div class="seg" id="seg" role="group" aria-label="Mostrar"><button data-f="all">Todas</button><button data-f="no">Me faltan</button><button data-f="yes">Tengo</button></div>
 <select id="sort" aria-label="Orden"><option value="num">Por número</option><option value="hi">Más caras primero</option><option value="lo">Más baratas primero</option><option value="az">Por nombre</option></select></div></div></div>
 <main class="w"><div id="grid"></div><p id="none" hidden></p></main>
@@ -96,6 +97,35 @@ dialog::backdrop{background:#05060ee0}
 @media(max-width:720px){#box[open]{grid-template-columns:minmax(0,1fr);overflow:auto}#box{--mh:62dvh}.side{padding:16px}}
 </style>
 <dialog id="box" aria-label="Carta en grande"><div class="big"><span id="bw"><img id="bi" alt=""></span></div><div class="side"><h2 id="bn"></h2><p id="bs"></p><div><span class="n" id="bp"></span><p>Ungraded</p></div><p id="bx"></p><button class="mk" id="bm"></button><p id="bl"></p><div class="row"><button id="pv">Anterior</button><button id="nx">Siguiente</button></div><button id="cl">Cerrar</button></div></dialog>
+<style>
+#fo{background:var(--red);border-color:var(--red);font-weight:600;display:flex;align-items:center;justify-content:center;gap:9px}#fo svg{flex:none}#fo:hover{border-color:#fff}
+#cam{width:min(96vw,760px);max-height:92dvh;overflow:hidden}
+#cam[open]{display:flex;flex-direction:column}
+#cam h2{font-size:32px;line-height:1.05;margin:0}#cam p{margin:0;color:var(--dim)}
+.ch{padding:22px 24px 14px;display:grid;gap:6px}
+.cb{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 24px 20px;flex:1}.cb::-webkit-scrollbar{display:none}
+.cf{padding:14px 24px;display:flex;gap:10px;background:var(--up)}.cf button{flex:1}
+.cf .ok{flex:2;background:var(--got);border-color:var(--got);color:var(--gotink);font-weight:700}.cf .ok:disabled{opacity:.4;cursor:default}
+.go{height:8px;border-radius:4px;background:#080916;overflow:hidden;margin:10px 0 18px}.go i{display:block;height:100%;width:100%;background:var(--got);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.pv{display:block;width:100%;max-height:48dvh;object-fit:contain;border-radius:8px}
+.it{display:grid;grid-template-columns:104px 104px minmax(0,1fr);gap:12px;padding:14px 0;align-items:center}
+.it+.it{border-top:1px solid var(--line)}
+.it figure{margin:0;aspect-ratio:5/7;background:#080916;border-radius:6px;overflow:hidden;display:grid;place-items:center;position:relative}
+.it figure canvas,.it figure img{width:100%;height:100%;object-fit:contain;display:block}
+.it figure .cr img{object-fit:fill}.it figure .cr.ap{width:100%;height:auto}
+.it figcaption{position:absolute;left:0;right:0;bottom:0;padding:3px;background:#05060ed9;font-size:12px;text-align:center}
+.it b{font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;display:block;overflow-wrap:anywhere}
+.it .in{display:grid;gap:8px}.it .in>p{font-size:15px}
+.it .seg button{padding-inline:12px;flex:1}
+.it.no figure{opacity:.3}.it.no b{text-decoration:line-through;color:var(--dim)}
+.it .du{color:#f2cf73}
+.bt{display:flex;gap:8px;flex-wrap:wrap}.bt button{padding-inline:12px}
+.bu{display:grid;gap:8px}.bu .rs{display:grid;gap:6px}.bu .rs button{text-align:left;padding-block:8px}.bu .rs span{color:var(--dim)}
+.fa{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
+@media(max-width:600px){#fo{flex:1 0 100%;order:-1}#cam{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.ch{padding:18px 16px 10px}.cb{padding-inline:16px}.cf{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.it{grid-template-columns:1fr 1fr;gap:10px}.it .in{grid-column:1/-1}}
+</style>
+<dialog id="cam" aria-labelledby="ct"><div class="ch"><h2 id="ct"></h2><p id="cp" role="status"></p></div><div class="cb" id="cb"></div><div class="cf"><button id="cx">Cancelar</button><button id="cy" class="ok" hidden></button></div></dialog>
+<input type="file" id="ff" accept="image/*" multiple hidden>
 <dialog id="add"><form id="af"><h2>Nueva colección</h2><label>Nombre<input id="an" required maxlength="80"></label>
 <label>Cartas, una por línea<textarea id="at" required placeholder="Spider-Man #1 | 7.25 | https://…/imagen.jpg"></textarea></label><p>Formato: nombre | precio en dólares | enlace de la imagen. El precio y la imagen son opcionales.</p><p id="ae" role="alert"></p><div class="row"><button>Crear colección</button><button type="button" id="ac">Cancelar</button></div></form></dialog>
 <script>
@@ -196,12 +226,12 @@ b|89|Kraven's Last Hunt|3.72|ref274c985e8cd58f852e15c1749d9bc003f86ae19a607c5ab9
 b|90|Cosmic Spider-Man|2.49|e00d04937e596c5a00db97f9a60d2f80f2576fce39d31e21a0e95bfed8a43fe9|/cosmic-spider-man-90|w:5/53/1995fusm-base-090|p:e00d04937e596c5a00db97f9a60d2f80f2576fce39d31e21a0e95bfed8a43fe9|
 b|91|Maximum Carnage|2.49|w44y24chkdnokcot|/maximum-carnage-91|w:d/dd/1995fusm-base-091|p:w44y24chkdnokcot|
 b|92|Pursuit|1.95|s7ebxr6xcqf6qtip|/pursuit-92|w:d/dc/1995fusm-base-092|p:s7ebxr6xcqf6qtip|
-b|93|Return of the Spider-Clone|5.99|aljdikz62uvnxxul|/return-of-the-spider-93|w:a/a2/1995fusm-base-093|p:aljdikz62uvnxxul|
+b|93|Power and Responsibility|5.99|aljdikz62uvnxxul|/return-of-the-spider-93|w:a/a2/1995fusm-base-093|p:aljdikz62uvnxxul|
 b|94|The Exile Returns|2.49|ref5f4b0f8ea21b1e4e56ca761a8ae6423b7219b08752d850cc46120c93b38f087f|/the-exile-returns-94|w:e/e3/1995fusm-base-094|p:ref5f4b0f8ea21b1e4e56ca761a8ae6423b7219b08752d850cc46120c93b38f087f|
 b|95|Web of Life|1.25|ref16ed6a8eb4b79da52adfd012f4062081053b9ce564b833d39bc1afe97b24f7c7|/web-of-life-95|w:7/78/1995fusm-base-095|p:ref16ed6a8eb4b79da52adfd012f4062081053b9ce564b833d39bc1afe97b24f7c7|
 b|96|Web of Death|2.23|refd4cb737256fdc472146baa649bb4c33626c01e844f145febefdf08f1a96c7e8e|/web-of-death-96|w:6/60/1995fusm-base-096|p:refd4cb737256fdc472146baa649bb4c33626c01e844f145febefdf08f1a96c7e8e|
 b|97|Smoke and Mirrors|1.96|refe370fb47a5c479c6a9fe66b69c3fe2e59396cdaedded0b2a92828c28b23e6391|/smoke-and-mirrors-97|w:2/26/1995fusm-base-097|p:refe370fb47a5c479c6a9fe66b69c3fe2e59396cdaedded0b2a92828c28b23e6391|
-b|98|Straight on 'Til Morning|1.74|theb3ncn4tyzdbxx|/death-of-parker-98|w:2/2f/1995fusm-base-098|p:theb3ncn4tyzdbxx|
+b|98|Death of a Parker|1.74|theb3ncn4tyzdbxx|/death-of-parker-98|w:2/2f/1995fusm-base-098|p:theb3ncn4tyzdbxx|
 b|99|Venom vs. Carnage|5.00|ref7836dfae888ad4b8c403decfc2f06a0e51bde39001ad4bc93f12bf1bb9177552|/venom-vs-carnage-99|w:c/c0/1995fusm-base-099|p:ref7836dfae888ad4b8c403decfc2f06a0e51bde39001ad4bc93f12bf1bb9177552|
 b|100|Venom vs. Daredevil|2.53|refb8be237d2bd19ec08d3101671af56bfa57d2d48ce78f1a91bce6e567c6db964e|/venom-vs-daredevil-100|w:1/15/1995fusm-base-100|p:refb8be237d2bd19ec08d3101671af56bfa57d2d48ce78f1a91bce6e567c6db964e|
 b|101|Venom vs. Darkhawk|2.50|ref02881e26c779ca9adc95349520621dc66d5756a7d38db5521248d5d55b10b1dc|/venom-vs-darkhawk-101|w:9/94/1995fusm-base-101|p:ref02881e26c779ca9adc95349520621dc66d5756a7d38db5521248d5d55b10b1dc|
@@ -237,7 +267,7 @@ b|130|The Jury|1.95|corrb5b2f6bumgpkoggk|/the-jury-130|w:3/32/1995fusm-base-130|
 b|131|Lizard|1.95|mtwijjs2y7amtfde|/lizard-131|w:f/fe/1995fusm-base-131|p:mtwijjs2y7amtfde|
 b|132|Man-Thing|2.49|corrfyarqg7ngabmpmvp|/man-thing-132|w:8/8e/1995fusm-base-132|p:corrfyarqg7ngabmpmvp|
 b|133|Puma|1.53|xh5xralmvhhrrz6p|/puma-133|w:5/5a/1995fusm-base-133|p:xh5xralmvhhrrz6p|
-b|134|Venom|2.37|ref74235be63ae00ac9cbccc0e0429f30163e96ac24695ee2e17f13fb59a3f3a98c|/venom-134|w:c/cd/1995fusm-base-134|p:ref74235be63ae00ac9cbccc0e0429f30163e96ac24695ee2e17f13fb59a3f3a98c|
+b|134|Venom|2.37|ref74235be63ae00ac9cbccc0e0429f30163e96ac24695ee2e17f13fb59a3f3a98c|/venom-134|w:c/cd/1995fusm-base-134|p:ref74235be63ae00ac9cbccc0e0429f30163e96ac24695ee2e17f13fb59a3f3a98c|firmada
 b|135|Statue of Liberty|2.72|ref10f3b5cebff2b71f1b663be837c42e663f4d959a1838370ac792e9be1b2464c0|/statue-of-liberty-135|w:6/6e/1995fusm-base-135|p:ref10f3b5cebff2b71f1b663be837c42e663f4d959a1838370ac792e9be1b2464c0|
 b|136|Liberty Bell|1.71|ref65587adcb6a77a9fc3868784f23b01670375902b509d40f26bbc24025a58ffce|/liberty-bell-136|w:a/a1/1995fusm-base-136|p:ref65587adcb6a77a9fc3868784f23b01670375902b509d40f26bbc24025a58ffce|
 b|137|Lincoln Memorial|2.49|refc6612aea07cb9d18cdf8323c536087d0a6795ae39fcfe801ab42fd31381338a1|/lincoln-memorial-137|w:6/69/1995fusm-base-137|p:refc6612aea07cb9d18cdf8323c536087d0a6795ae39fcfe801ab42fd31381338a1|
@@ -346,12 +376,12 @@ g|89|Kraven's Last Hunt||g89||e:tAYAAOSwvdFcCdvO|w:7/72/1995fusm-base-089|
 g|90|Cosmic Spider-Man||g90||e:MV4AAeSwKjloZaRJ:2.5 4.5 4 4.8 1.2946|w:5/53/1995fusm-base-090|
 g|91|Maximum Carnage||g91||e:VnIAAeSwZBRqrHIA:9.2 8.8 8.2 11.9 1.3333|w:d/dd/1995fusm-base-091|
 g|92|Pursuit||g92||e:I88AAOSwdB9Zj1c4|w:d/dc/1995fusm-base-092|
-g|93|Return of the Spider-Clone||g93||e:JPwAAOSw-JJaULYO|w:a/a2/1995fusm-base-093|
+g|93|Power and Responsibility||g93||e:JPwAAOSw-JJaULYO|w:a/a2/1995fusm-base-093|
 g|94|The Exile Returns||g94||e:32gAAOSwbWdZj1dL|w:e/e3/1995fusm-base-094|
 g|95|Web of Life||g95||e:yocAAOSws5BaULYa|w:7/78/1995fusm-base-095|
 g|96|Web of Death||g96||e:nR8AAOSwwb1bpPO0|w:6/60/1995fusm-base-096|
 g|97|Smoke and Mirrors||g97||e:F7gAAOSw-uhaULYo|w:2/26/1995fusm-base-097|
-g|98|Straight on 'Til Morning||g98||e:lwMAAOSw1RVaULZE|w:2/2f/1995fusm-base-098|
+g|98|Death of a Parker||g98||e:lwMAAOSw1RVaULZE|w:2/2f/1995fusm-base-098|
 g|99|Venom vs. Carnage||g99||e:WX4AAeSwE4dqru6v:4.3 2.8 4.3 3.5 0.7633|w:c/c0/1995fusm-base-099|
 g|100|Venom vs. Daredevil||g100||e:WCkAAeSw4HJoZcG1:4.6 2.8 5 2.5 0.7145|w:1/15/1995fusm-base-100|
 g|101|Venom vs. Darkhawk||g101||e:wTEAAeSwI7ZqwVXw:6.2 8.8 9.7 3.2 0.75|w:9/94/1995fusm-base-101|
@@ -457,6 +487,7 @@ const SN={b:'Base',g:'Gold Foil Signature',c:'Clear Chrome',w:'Golden Web',m:'Ma
 const foto=x=>!x?'':x[0]=='e'?'https://i.ebayimg.com/images/g/'+x.split(':')[1]+'/s-l1600.webp':x[0]=='w'?WIKI+x.slice(2)+'-f.png/revision/latest':IMG+x.slice(2)+'/1600.jpg';
 const REF={comun:['Foto de la versión común','No hay un escaneo limpio de esta Gold Foil: la foto es de la versión común, que tiene el mismo dibujo. La Gold Foil suma la firma del artista y el sello "Gold Foil Signature Series" en dorado.'],
   ralston:['Foto de la versión Ralston','No hay un escaneo limpio de esta ClearChrome: la foto es de la Ralston Foods, que tiene el mismo dibujo impreso en cartón.'],
+  firmada:['Foto de la versión firmada','No hay un escaneo limpio de la común de esta carta: la foto es de la Gold Foil, que tiene el mismo dibujo más la firma y el sello dorados.'],
   ultra:['Carta gigante','La UltraPrint es una carta gigante (16,5 x 25,4 cm), sin número. Venía un juego de 10 por cada cajón de cajas. Comparte el dibujo con una Golden Web o una Masterpieces, pero es otra carta: abajo del logo dice "UltraPrints".']};
 // Recorte de una foto (sin object-view-box, que no anda en iPhone): marco con la forma de la carta y la foto corrida adentro.
 const recorte=([t,r,b,l,h])=>{const w=100-l-r,a=100-t-b;return{ar:(w/(a*h)).toFixed(4),img:`position:absolute;max-width:none;max-height:none;object-fit:fill;width:${(1e4/w).toFixed(2)}%;height:${(1e4/a).toFixed(2)}%;left:${(-l/w*100).toFixed(2)}%;top:${(-t/a*100).toFixed(2)}%`}};
@@ -472,6 +503,8 @@ const merge=o=>{if(o&&typeof o=='object'){if(o.got&&typeof o.got=='object')st.go
 try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}
 // Cartas marcadas cuando la app se abría con Edge (28/12/2026): se suman una sola vez al abrirla en otro navegador.
 try{if(!localStorage.getItem('mis-colecciones-de-edge')){'ref65f6971674357ce2719a26e0df0dc609dca11c9964c0ab3259b7ef8a8e06913e corravsyb2pgxdlvlvrq ref58925ae39ba6668f05ed9032a8cc1cd523188d1a701dfd753ca9c8e990ebdcb4 corr5voripyoh73h3num ref8fa9dd4a1e00e83502e9321f46ec06fa00fc3e4347ea1d9b579d2993bca6b37d aljdikz62uvnxxul ref02881e26c779ca9adc95349520621dc66d5756a7d38db5521248d5d55b10b1dc corrgpeqllewtryvumjc refc6612aea07cb9d18cdf8323c536087d0a6795ae39fcfe801ab42fd31381338a1 ref32590a87e18625e9fee3d7b547946a818222b65c77a8159f3c50ed5d4fc9f773 beb73b5844036c31b54cb6e2ff7942affe63154037c61e909e540de781400eb5 corrfaquvvpmbd77audo'.split(' ').forEach(i=>st.got['ultra95/'+i]=1);localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-de-edge','1')}}catch{}
+// Según las fotos de las cartas (28/12/2026), una sola vez: suma Liberty Bell y las dos Green Goblin firmadas; la Green Goblin 23 que tiene es la firmada, no la común.
+try{if(!localStorage.getItem('mis-colecciones-fotos-1')){['ref65587adcb6a77a9fc3868784f23b01670375902b509d40f26bbc24025a58ffce','g23','g79'].forEach(i=>st.got['ultra95/'+i]=1);delete st.got['ultra95/corrgpeqllewtryvumjc'];localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-fotos-1','1')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
 const all=()=>[spider,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)];
 const label=c=>c.num?'#'+c.num:'';
@@ -534,6 +567,104 @@ $('del').onclick=()=>{if(Date.now()-sure>5000){sure=Date.now();say('Tocá otra v
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));a.download='mis-colecciones-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('imp').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(!o||!o.got)throw 0;merge(o);set='';save();draw();say('Copia restaurada.')}catch{say('Ese archivo no es una copia válida. No se cambió nada.')}e.target.value=''};
+// ---- Agregar con foto: reconoce las cartas en el mismo aparato (las fotos no se mandan a ningún lado) y muestra lo que encontró para confirmar ----
+// huellas.js (junto a este archivo) = puntos de cada dibujo; se rehace con la carpeta "armar-huellas".
+/* Reconocer cartas en una foto: puntos ORB (OpenCV) de cada carta contra los de la foto, y la forma tiene que dar. */
+const Recon=(()=>{
+const D=b=>{const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<a.length;i++)a[i]=s.charCodeAt(i);return a};
+function puntos(cv,img,n,umbral=12){const g=new cv.Mat(),k=new cv.KeyPointVector(),d=new cv.Mat(),m=new cv.Mat();cv.cvtColor(img,g,cv.COLOR_RGBA2GRAY);
+  const cl=new cv.CLAHE(2.5,new cv.Size(8,8));cl.apply(g,g);cl.delete();
+  const o=new cv.ORB(n);o.setFastThreshold(umbral);o.detectAndCompute(g,m,k,d);o.delete();m.delete();g.delete();
+  const p=[];for(let i=0;i<k.size();i++){const q=k.get(i).pt;p.push([q.x,q.y])}k.delete();return{p,d}}
+const conv=q=>{let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(!z||s&&Math.sign(z)!=s)return 0;s=Math.sign(z)}return s};
+const area=q=>Math.abs(q.reduce((t,a,i)=>{const b=q[(i+1)%4];return t+a[0]*b[1]-b[0]*a[1]},0)/2);
+const dentro=(p,q)=>{let c=0;for(let i=0,j=3;i<4;j=i++)if((q[i][1]>p[1])!=(q[j][1]>p[1])&&p[0]<(q[j][0]-q[i][0])*(p[1]-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;return c};
+const centro=q=>[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4];
+/* refs: [{id,w,h,p:[[x,y]],d:Uint8Array}] */
+async function buscar(cv,canvas,refs,avance=()=>{},corta=()=>false){
+  const img=cv.imread(canvas),Q=puntos(cv,img,9000,8);const bf=new cv.BFMatcher(cv.NORM_HAMMING,false),H=[];
+  const intento=(r,tapado)=>{const d=cv.matFromArray(r.p.length,32,cv.CV_8U,r.d),mm=new cv.DMatchVectorVector();bf.knnMatch(d,Q.d,mm,3);
+    const a=[],b=[];for(let i=0;i<mm.size();i++){const v=mm.get(i);if(v.size()<2)continue;const x=v.get(0),y=v.get(1);const z=v.size()>2?v.get(2):y,uno=x.distance<.82*y.distance,dos=!uno&&y.distance<.8*z.distance;if(x.distance<72&&(uno||dos))for(const m of uno?[x]:[x,y]){const p=Q.p[m.trainIdx];if(tapado&&tapado(p))continue;a.push(...r.p[m.queryIdx]);b.push(...p)}}
+    d.delete();mm.delete();const n=a.length/2;if(n<6)return null;
+    const A=cv.matFromArray(n,1,cv.CV_32FC2,a),B=cv.matFromArray(n,1,cv.CV_32FC2,b),M=new cv.Mat(),h=cv.findHomography(A,B,cv.RANSAC,7,M,2000,.995);let R=null;
+    if(!h.empty()){let ok=0;for(let i=0;i<n;i++)ok+=M.data[i];const t=h.data64F,P=(x,y)=>{const z=t[6]*x+t[7]*y+t[8];return[(t[0]*x+t[1]*y+t[2])/z,(t[3]*x+t[4]*y+t[5])/z]},q=[P(0,0),P(r.w,0),P(r.w,r.h),P(0,r.h)],L=q.map((c,i)=>Math.hypot(c[0]-q[(i+1)%4][0],c[1]-q[(i+1)%4][1])),pr=(L[0]+L[2])/(L[1]+L[3])*r.h/r.w,ar=area(q);
+      if(ok>=6&&conv(q)==1&&pr>.6&&pr<1.65&&Math.max(L[0]/L[2],L[2]/L[0],L[1]/L[3],L[3]/L[1])<1.7&&ar>canvas.width*canvas.height*.004&&ar<canvas.width*canvas.height*1.6)R={id:r.id,ok,n,q,w:r.w,h:r.h}}
+    A.delete();B.delete();M.delete();h.delete();return R};
+  for(let i=0;i<refs.length;i++){const x=intento(refs[i]);if(x)H.push(x);if(i%4==3){avance(i/refs.length);await new Promise(r=>setTimeout(r));if(corta())break}}
+  H.sort((a,b)=>b.ok-a.ok);const F=[];
+  for(const x of H){const c=centro(x.q),y=F.find(z=>dentro(c,z.q)||dentro(centro(z.q),x.q));if(y){if(!y.otras.some(o=>o.id==x.id)&&x.id!=y.id)y.otras.push({id:x.id,ok:x.ok})}else if(x.ok>=7)F.push({...x,otras:[]})}
+  /* la misma carta dos veces en la foto (por ejemplo la común y la firmada) */for(const x of F.slice()){const r=refs.find(r=>r.id==x.id),y=intento(r,p=>F.some(z=>dentro(p,z.q)));if(y&&y.ok>=10&&!F.some(z=>dentro(centro(y.q),z.q)||dentro(centro(z.q),y.q)))F.push({...y,otras:x.otras});await new Promise(r=>setTimeout(r))}
+  Q.d.delete();bf.delete();img.delete();return F}
+/* La carta de la foto, derecha y recortada */
+function enderezar(cv,canvas,r,W=360){const w=r.w>r.h?Math.round(W*1.4):W,h=r.w>r.h?W:Math.round(W*1.4),A=cv.matFromArray(4,1,cv.CV_32FC2,r.q.flat()),B=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,w,0,w,h,0,h]),M=cv.getPerspectiveTransform(A,B),i=cv.imread(canvas),o=new cv.Mat();cv.warpPerspective(i,o,M,new cv.Size(w,h),cv.INTER_AREA);const c=document.createElement('canvas');cv.imshow(c,o);[A,B,M,i,o].forEach(x=>x.delete());return c}
+/* Sello "Gold Foil Signature Series" de las firmadas: se busca su forma en las dos esquinas de arriba. 0,25 o más = firmada (medido: comunes hasta 0,23). */
+const trozo=(c,x,y,w,h)=>{const o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(c,-x,-y);return o};
+const girar=c=>{const o=document.createElement('canvas');o.width=c.height;o.height=c.width;const g=o.getContext('2d');g.translate(0,c.width);g.rotate(-Math.PI/2);g.drawImage(c,0,0);return o};
+const grad=(cv,c)=>{const m=cv.imread(c),g=new cv.Mat(),x=new cv.Mat(),y=new cv.Mat(),o=new cv.Mat(),b=new cv.Mat();cv.cvtColor(m,g,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(g,g,new cv.Size(3,3),0);cv.Sobel(g,x,cv.CV_32F,1,0);cv.Sobel(g,y,cv.CV_32F,0,1);cv.magnitude(x,y,o);cv.blur(o,b,new cv.Size(41,41));for(let i=0;i<o.data32F.length;i++)o.data32F[i]=Math.min(3,o.data32F[i]/(b.data32F[i]+4));[m,g,x,y,b].forEach(z=>z.delete());return o};
+function sello(cv,c,T){const w=c.width,h=c.height,a=Math.round(Math.max(w,h)*.21),l=Math.round(Math.min(w,h)*.42);let B=-1;for(const x of[0,w-l]){const G=grad(cv,trozo(c,x,0,l,a));for(const s of[.88,.94,1,1.06,1.12]){const q=new cv.Mat(),r=new cv.Mat();cv.resize(T,q,new cv.Size(Math.round(T.cols*s),Math.round(T.rows*s)));if(q.cols<G.cols&&q.rows<G.rows){cv.matchTemplate(G,q,r,cv.TM_CCOEFF_NORMED);B=Math.max(B,cv.minMaxLoc(r).maxVal)}q.delete();r.delete()}G.delete()}return B}
+return{sello,girar,puntos,buscar,enderezar,b64:D}})();
+let cvListo=null,IT=[],turno=0;
+const guion=(src,mas={})=>new Promise((ok,no)=>{const s=Object.assign(document.createElement('script'),mas,{src,onload:ok,onerror:()=>{s.remove();no(Error('red'))}});document.head.append(s)});
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+// Ojo: nunca "await cv" (OpenCV se devuelve a sí mismo y cuelga la página).
+const preparar=()=>cvListo||(cvListo=(async()=>{
+  if(!window.HUELLAS)await guion('huellas.js?v=44db917a');
+  if(!window.cv)await guion('https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/dist/opencv.js',{crossOrigin:'anonymous',integrity:'sha384-XsTfGA62I8LzqS3D7IcgiSOCrJuECWLcg4s1M0AnrkDCcJ8lXX+j+qdg+o6t7KZa'});
+  for(let i=0;!(window.cv&&cv.Mat);i++){if(i>300)throw Error('red');await pausa(100)}
+  const H=HUELLAS,B=Recon.b64(H.d),V=new DataView(B.buffer);let o=0;
+  const R=H.r.map(([id,w,h,n])=>{const p=[];for(let i=0;i<n;i++,o+=4)p.push([V.getUint16(o,true)/100,V.getUint16(o+2,true)/100]);const d=B.slice(o,o+=n*32);return{id,w,h,p,d}});
+  const [sw,sh,sd]=H.sello;return{R,sello:cv.matFromArray(sh,sw,cv.CV_32F,[...Recon.b64(sd)])}
+})().catch(e=>{cvListo=null;throw e}));
+const lienzo=(i,lado)=>{const e=lado/Math.min(i.naturalWidth,i.naturalHeight),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*e);c.height=Math.round(i.naturalHeight*e);c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c};
+const deId=id=>spider.cards.find(c=>c.id==id),tengo=c=>!!st.got['ultra95/'+c.id];
+const corto=c=>({Base:'Común','Gold Foil Signature':'Firmada'})[c.set]||c.set;
+// Las cartas que comparten el dibujo: se elige cuál es.
+const PAR=[['Base','Gold Foil Signature'],['Clear Chrome','Ralston Foods'],['Golden Web','UltraPrint']];
+const versiones=c=>{const p=PAR.find(p=>p.includes(c.set));return p?spider.cards.filter(x=>p.includes(x.set)&&x.name==c.name&&(p[0]!='Base'||x.num==c.num)).sort((a,b)=>p.indexOf(a.set)-p.indexOf(b.set)):[c]};
+const fotoCarta=c=>`${c.crop?`<span class="cr${c.crop.ar>1?' ap':''}" style="aspect-ratio:${c.crop.ar}">`:''}<img referrerpolicy="no-referrer" src="${esc(chica(c.img))}"${c.alt?` data-alt="${esc(c.alt)}"`:''} alt="${esc(c.name)}"${c.crop?` style="${c.crop.img};max-width:none"`:''}>${c.crop?'</span>':''}`;
+async function mirar(files){
+  const yo=++turno,vivo=()=>yo==turno&&$('cam').open;IT=[];let mal=0;
+  $('ct').textContent='Mirando tu foto';$('cp').textContent='Preparando…';$('cy').hidden=true;$('cx').textContent='Cancelar';
+  $('cb').innerHTML='<div class="go"><i></i></div><img class="pv" alt="Tu foto" hidden>';if(!$('cam').open)$('cam').showModal();
+  const bar=x=>{const i=$('cb').querySelector('.go i');if(i&&vivo())i.style.transform=`scaleX(${x})`};
+  let P;const ya=!!window.cv;if(!ya)$('cp').textContent='La primera vez tarda un poco más: baja lo que necesita para reconocer las cartas.';
+  try{P=await preparar()}catch(e){console.error(e);if(vivo()){$('ct').textContent='No pude empezar';$('cp').textContent='Fijate que haya internet y probá de nuevo.';$('cb').innerHTML='';$('cx').textContent='Cerrar'}return}
+  for(let n=0;n<files.length;n++){if(!vivo())return;const url=URL.createObjectURL(files[n]);
+    try{const im=new Image;im.src=url;await im.decode();const pv=$('cb').querySelector('.pv');pv.src=url;pv.hidden=false;
+      $('cp').textContent=files.length>1?`Foto ${n+1} de ${files.length}. Buscando tus cartas…`:'Buscando tus cartas…';await pausa(60);
+      let v=lienzo(im,1512),r=await Recon.buscar(cv,v,P.R,x=>bar((n+x)/files.length),()=>!vivo());if(!vivo())return;
+      if(!r.length){v=lienzo(im,760);r=await Recon.buscar(cv,v,P.R,x=>bar((n+x)/files.length),()=>!vivo());if(!vivo())return}
+      // de arriba a abajo y de izquierda a derecha, como están en la foto
+      const al=v.height/6,cy=x=>x.q.reduce((t,p)=>t+p[1],0)/4,cx=x=>x.q.reduce((t,p)=>t+p[0],0)/4;r.sort((a,b)=>Math.round(cy(a)/al)-Math.round(cy(b)/al)||cx(a)-cx(b));
+      for(const x of r){let c=deId(x.id);if(!c)continue;const t=Recon.enderezar(cv,v,x,360);let op=versiones(c);
+        for(const o of x.otras){const d=deId(o.id);if(d&&d.set!=c.set&&o.ok>x.ok*.4)op.push(d)}op=[...new Set(op)];
+        if(c.set=='Base'&&op[1]){const s=Math.max(Recon.sello(cv,t,P.sello),c.num>98?Recon.sello(cv,Recon.girar(t),P.sello):-1);if(s>=.25)c=op[1]}
+        if(!IT.some(i=>i.c==c))IT.push({c,op,t,si:true});await pausa(0)}
+    }catch(e){console.error(e);mal++}finally{URL.revokeObjectURL(url)}}
+  IT.sort((a,b)=>tengo(a.c)-tengo(b.c)); // primero las nuevas
+  if(vivo())lista(mal)}
+const cuantas=()=>new Set(IT.filter(i=>i.si&&!tengo(i.c)).map(i=>i.c)).size;
+function pie(){const n=cuantas();$('cy').hidden=false;$('cy').disabled=!n;$('cy').textContent=n?`Marcar ${n} carta${n>1?'s':''}`:'Nada nuevo para marcar'}
+const fila=(i,n)=>`<div class="it${i.si?'':' no'}" data-n="${n}">${i.t?'<figure class="mi"><figcaption>Tu foto</figcaption></figure>':''}<figure>${fotoCarta(i.c)}<figcaption>En el álbum</figcaption></figure><div class="in"><b>${esc(i.c.name)}</b><p>${esc([label(i.c),i.c.set].filter(Boolean).join(' · '))}${i.si&&tengo(i.c)?' · <span class="du">Ya la tenías</span>':''}</p>${i.si&&i.op.length>1?`<div class="seg" role="group" aria-label="Versión">${i.op.map(o=>`<button data-o="${esc(o.id)}" aria-pressed="${o==i.c}">${esc(corto(o))}</button>`).join('')}</div>`:''}${i.bu?buscador():`<div class="bt">${i.si?'<button data-a="otra">No es esta</button>':'<button data-a="si">Sí, la tengo</button><button data-a="otra">Buscar cuál es</button>'}</div>`}</div></div>`;
+const buscador=()=>'<div class="bu"><input type="search" placeholder="Nombre o número" aria-label="Buscar la carta correcta"><div class="rs"></div><div class="bt"><button data-a="saca">No marcar esta</button></div></div>';
+function pintar(n){const v=$('cb').querySelector(`[data-n="${n}"]`),d=document.createElement('div');d.innerHTML=fila(IT[n],n);const e=d.firstChild;if(IT[n].t)e.querySelector('.mi').prepend(IT[n].t);v.replaceWith(e);pie();return e}
+function lista(mal){const N=IT.length;$('ct').textContent=N?N==1?'Encontré 1 carta':`Encontré ${N} cartas`:'No reconocí ninguna carta';
+  $('cp').textContent=(N?'Fijate que cada una sea la tuya y si es común o firmada. Se marcan recién con el botón de abajo.':'Probá con más luz, sin reflejos y con la carta entera, o buscala acá abajo.')+(mal?` No pude abrir ${mal} foto${mal>1?'s':''}.`:'');
+  $('cb').innerHTML=`<div id="cl2">${IT.map(fila).join('')}</div><div class="fa"><b>${N?'¿Falta alguna de la foto?':'Buscar la carta'}</b><div class="bu"><input type="search" placeholder="Nombre o número" aria-label="Sumar una carta que falta"><div class="rs"></div></div></div>`;
+  IT.forEach((i,n)=>{if(i.t)$('cb').querySelector(`[data-n="${n}"] .mi`).prepend(i.t)});$('cb').scrollTop=0;pie()}
+$('fo').onclick=()=>$('ff').click();
+$('ff').onchange=e=>{const F=[...e.target.files];e.target.value='';if(F.length)mirar(F)};
+$('cx').onclick=()=>$('cam').close();$('cam').onclose=()=>{turno++;IT=[];$('cb').innerHTML=''};
+$('cb').addEventListener('error',e=>{const g=e.target;if(g.dataset?.alt){g.src=g.dataset.alt;delete g.dataset.alt}},true);
+$('cb').oninput=e=>{const q=e.target.value.trim().toLowerCase().replace('#',''),R=q?spider.cards.filter(c=>/^\d+$/.test(q)?c.num==+q:(c.name+' '+c.set).toLowerCase().includes(q)).slice(0,8):[];
+  e.target.parentNode.querySelector('.rs').innerHTML=R.map(c=>`<button data-r="${esc(c.id)}">${esc(c.name)} <span>${esc([label(c),c.set].filter(Boolean).join(' · '))}${tengo(c)?' · Ya la tenías':''}</span></button>`).join('')||(q?'<p>No hay cartas con ese nombre o número.</p>':'')};
+$('cb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.it'),n=r?+r.dataset.n:-1,i=IT[n];
+  if(b.dataset.r){const c=deId(b.dataset.r);if(i){Object.assign(i,{c,op:versiones(c),si:true,bu:false});pintar(n)}else{b.closest('.bu').querySelector('input').value='';b.parentNode.innerHTML='';if(IT.some(x=>x.c==c&&x.si))return;IT.push({c,op:versiones(c),si:true});const d=document.createElement('div');d.dataset.n=IT.length-1;$('cl2').append(d);pintar(IT.length-1).scrollIntoView({block:'nearest'})}return}
+  if(b.dataset.o){i.c=deId(b.dataset.o);pintar(n);return}
+  if(b.dataset.a=='otra'){i.bu=true;i.si=false;pintar(n).querySelector('input').focus()}
+  if(b.dataset.a=='saca'){i.bu=false;i.si=false;pintar(n)}
+  if(b.dataset.a=='si'){i.si=true;pintar(n)}};
+$('cy').onclick=()=>{const n=cuantas();for(const i of IT)if(i.si)st.got['ultra95/'+i.c.id]=1;save();$('cam').close();st.col='ultra95';set='';f='yes';$('q').value='';draw();say(`Listo: ${n} carta${n>1?'s':''} más.`);window.scrollTo({top:0})};
 let w='';for(let i=0;i<=8;i++){const a=Math.PI/2+i*Math.PI/16;w+=`M400 0L${400+520*Math.cos(a)} ${520*Math.sin(a)}`}
 for(let r=50;r<520;r+=52)for(let i=0;i<8;i++){const p=a=>[400+r*Math.cos(a),r*Math.sin(a)],a=Math.PI/2+i*Math.PI/16,b=a+Math.PI/16,m=(a+b)/2,q=r*.88;w+=`M${p(a)}Q${400+q*Math.cos(m)} ${q*Math.sin(m)} ${p(b)}`}
 $('web').innerHTML=`<path d="${w}"/>`;
@@ -541,7 +672,7 @@ draw();
 }
 </script>
 <script>{
-const V='ff33983203';let busy=0;
+const V='ce07dd3200';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
