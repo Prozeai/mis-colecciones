@@ -55,13 +55,13 @@ footer{margin-top:60px;color:var(--dim);font-size:15px}footer div{display:flex;f
 #m{display:none}
 @media(max-width:820px){body{display:block}#w{padding:0 14px 210px}
 #p{position:fixed;z-index:8;top:auto;bottom:0;left:0;right:0;height:auto;padding:12px 14px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:92px 1fr;column-gap:14px}
-#cnt{position:absolute;display:none}#v{padding:0;grid-row:1/4;height:129px}#card{border-radius:5px}#card i{display:none}#t,#t.lar{font-size:27px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:2px}#bq{min-height:36px;width:44px;padding:0;justify-content:center;margin:-2px 0}#bq span{display:none}#d{margin:4px 0 8px;font-size:15px;white-space:nowrap}#d span:first-child{overflow:hidden;text-overflow:ellipsis}#act{grid-template-columns:46px 1fr 46px}#act button{height:52px}#act #ok{font-size:25px}
-#cols{background:var(--red);margin:0 -14px;padding:max(12px,env(safe-area-inset-top)) 14px 0;gap:0 18px}#cols button{font-size:23px;color:#5e0009}#cols button:hover,#cols [aria-pressed=true]{color:var(--ink)}#cols #new{color:var(--ink);margin-left:auto}
+#cnt{position:absolute;display:none}#v{padding:0;grid-row:1/4;height:129px}#card{border-radius:5px}#card i{display:none}#t,#t.lar{font-size:27px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:2px}#bq{min-height:36px;width:44px;padding:0;justify-content:center;margin:-2px 0}#bq span{display:none}#d{margin:4px 0 8px;font-size:15px;white-space:nowrap}#d span:last-child{flex:none}#d span:first-child{overflow:hidden;text-overflow:ellipsis}#act{grid-template-columns:46px 1fr 46px}#act button{height:52px}#act #ok{font-size:25px}
+#cols{background:var(--red);margin:0 -14px;padding:max(12px,env(safe-area-inset-top)) 14px 0;gap:0 13px}#cols button{font-size:21px;color:#5e0009}#cols button:hover,#cols [aria-pressed=true]{color:var(--ink)}#cols #new{color:var(--ink);margin-left:auto}
 #m{display:flex;align-items:end;gap:10px;background:var(--red);color:var(--bg);margin:0 -14px;padding:6px 14px 12px}#m .n{font-size:104px}#m .f{font-size:27px;padding-bottom:9px}
 #bar{gap:6px 10px;padding:8px 0 10px}#seg{flex:1 0 100%;justify-content:space-between;gap:10px}#q{font-size:16px}#fo{width:52px;padding:0;justify-content:center}#fo span{display:none}
 #tools{gap:0 16px;justify-content:space-between;font-size:15px;margin:0}
 #sets{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}#sets button{flex:none}#st{margin:0;flex-basis:100%;padding:2px 0;font-size:14px}
-.g{grid-template-columns:repeat(5,1fr);gap:6px}section{margin-top:18px}#toast{left:14px;right:14px;bottom:176px;justify-content:space-between}section h2{font-size:36px}footer{margin-top:36px}}
+.g{grid-template-columns:repeat(5,1fr);gap:6px}section{margin-top:18px}#toast{left:14px;right:14px;bottom:176px;justify-content:space-between}section h2{font-size:30px}footer{margin-top:36px}}
 @media(min-width:821px) and (max-height:640px){#cnt .n{font-size:80px}#v{padding:10px 0}#act button{height:50px}}
 @media(min-width:821px) and (max-width:1240px){#fo{width:48px;padding:0;justify-content:center}#fo span{display:none}}
 /* ventanas */
@@ -674,6 +674,21 @@ const spider94={id:'spider94',corto:'Amazing 1994',name:'Fleer Amazing Spider-Ma
   return{id:s+n,set:SN94[s],num:+n,name,price:p?+p:null,img:'https://spiderfan.org/images/title/cards/1994_fleer_bagley/'+im+'.jpg',alt:al?foto(al):'',url:u?PC94+u:'',ref:s+n=='s1'?'La firma a mano es de la copia de la foto':'',note:NOTA94[s]||(t?'Tema: '+t:''),
     // el escaneo de la 99 está parado: se gira
     crop:s+n=='b99'?{ar:'1.4080',img:'position:absolute;max-width:none;max-height:none;object-fit:fill;width:71.02%;height:140.8%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg)'}:null}})};
+// Cartas sueltas de otras colecciones. serie|número|nombre|Ungraded USD|ficha de PriceCharting|foto (s: = spiderfan.org, p: = PriceCharting)|tema
+const SNO={p:"Spider-Man Premium '96",u:'Ultra Spider-Man 1997',v:'Marvel Vision 1996',f:'Marvel Flair 1994',z:'Sin identificar'};
+const PCO={p:'marvel-1996-fleer-spider-man-premium',u:'marvel-1997-fleer-ultra-spider-man',v:'marvel-1996-fleer-vision',f:'marvel-1994-flair'};
+const DATAO=`p|19|Man-Wolf||/man-wolf-19|s:1996_eternal_evil/019|Arachno-Foe
+p|23|Puma|0.50|/puma-23|s:1996_eternal_evil/023|Arachno-Foe
+p|47|Scarlet Spider vs. Override||/scarlet-spider-vs-override-47|s:1996_eternal_evil/047|Red Rumbles
+p|55|Aura||/aura-55|s:1996_eternal_evil/055|Black Widows
+p|86|Demogoblin||/demogoblin-86|s:1996_eternal_evil/086|Goblin Chronicles
+u|50|Spider-Man vs. Doom-Bot|2.84|/spider-man-vs-doom-bot-50|s:1997_fleer_ultra/050|Team-Up, letras rojas (la de letras azules es otra versión)
+u|51|Spider-Man vs. The Hulk|1.76|/spider-man-vs-the-hulk-51|s:1997_fleer_ultra/051|Team-Up, letras rojas (la de letras azules es otra versión)
+v|20|Venom|1.67|/venom-20|p:gwekes7pacdkyika|
+f|61|Venom|4.99|/venom-61|p:ae9b59b6ac2ad794c6d930d19c05542913fb3bbe129528e50d53e85bfe43a6a6|
+z|0|Spider-Man, Venom y Deadpool||||`;
+const otras={id:'otras',corto:'Otras',name:'Cartas de otras colecciones',when:'29/12/2026',cards:DATAO.split('\n').map(l=>{const [s,n,name,p,u,im,t]=l.split('|');
+  return{id:s+n,set:SNO[s],num:+n,name,price:p?+p:null,img:!im?'':im[0]=='s'?'https://spiderfan.org/images/title/cards/'+im.slice(2)+'.jpg':IMG+im.slice(2)+'/1600.jpg',alt:'',url:u?'https://www.pricecharting.com/game/'+PCO[s]+u:'',ref:'',note:s=='z'?'No tiene nombre en el frente. Con una foto del dorso se sabe de qué colección es.':t?'Tema: '+t:'',crop:null}})};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=v=>v==null?'Sin precio':'US$ '+v.toFixed(2),KEY='mis-colecciones-v1';
 let st={got:{},want:{},own:[],col:'ultra95',sort:'num'},f='all',set='',list=[],cur=0;
 const say=t=>aviso(t);
@@ -687,8 +702,10 @@ try{if(!localStorage.getItem('mis-colecciones-fotos-1')){['ref65587adcb6a77a9fc3
 try{if(!localStorage.getItem('mis-colecciones-por-comprar-1')){const K=['ref91971d22be146b4e5ea81ddd1528ad204f02c90479192a59a95dd2b154000770','11c8a4debf79ba33c8d3fd091148af2fe10ed4aa688ff8e616f8e6a8827b48cc'].map(i=>'ultra95/'+i).concat('b145 b109 b146 b113 b115 b133 b93 b87 b107 b9 b45 b47 b55 b33 b64 b34 b35 b57 b127 b18 b23 b31 b17 b13 b142 b99 b71 b66 b124 b111'.split(' ').map(i=>'spider94/'+i));K.forEach(i=>{if(!st.got[i])st.want[i]=1});localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-1','1')}}catch{}
 // Otra foto del vendedor (29/12/2026): 9 comunes de 1995, una sola vez.
 try{if(!localStorage.getItem('mis-colecciones-por-comprar-2')){'kt7rlj5itoub3f7s b5csfzd2i7azvc5d ipvitnnawx4f7qbn refea6a7b4a2efd381a35bc764fb634162e27397edaa583c2f91c0a9982d33c3842 zmnvhbdfjop4cra2 6q7u2aukhwb24zdh m7rekttjlvpdosmd fc7bdht4faf6r3tu bh55jz3kmyk4fntd'.split(' ').forEach(i=>{if(!st.got['ultra95/'+i])st.want['ultra95/'+i]=1});localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-2','1')}}catch{}
+// Lo mismo con las 10 de otras colecciones.
+try{if(!localStorage.getItem('mis-colecciones-por-comprar-3')){otras.cards.forEach(c=>{if(!st.got['otras/'+c.id])st.want['otras/'+c.id]=1});localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-3','1')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
-const FIJAS=[spider,spider94],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
+const FIJAS=[spider,spider94,otras],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
 const txt=c=>has(c)?'La tengo ✓':want(c)?'Ya la compré':'La conseguí';
 const label=c=>c.num?'#'+c.num:'';
 // Series aparte: se ven y se marcan, pero no cuentan para completar la colección (pedido de Facu, 29/12/2026).
@@ -751,7 +768,7 @@ function poner(c,g,w,mudo){ // g: la tengo; w: por comprar
 const marcar=c=>poner(c,!has(c),false),querer=c=>poner(c,false,!want(c));
 function draw(){
   $('cols').innerHTML=all().map(c=>`<button class="big" data-c="${esc(c.id)}" title="${esc(c.name)}" aria-pressed="${c==col()}">${esc(c.corto||c.name)}</button>`).join('')+'<button id="new">+ Nueva</button>';
-  $('sort').value=st.sort;$('del').hidden=FIJAS.includes(col());$('fo').hidden=col()==spider94;
+  $('sort').value=st.sort;$('del').hidden=FIJAS.includes(col());$('fo').hidden=col()==spider94||col()==otras;
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.f==f);
   $('foot').textContent=FIJAS.includes(col())?`${col().name}. Precios "Ungraded" en dólares, tomados de PriceCharting el ${col().when}. Las cartas sin precio no suman en los totales.`:col().name+'. Precios cargados por vos.';
   stats();numero();grid();if(!list.includes(carta)&&(list.length||!col().cards.includes(carta)))ver(list.find(c=>!has(c))||list[0]||col().cards[0]||null);else ver(carta);
@@ -893,7 +910,7 @@ draw();entrar();document.fonts?.ready.then(()=>telas());
 }
 </script>
 <script>{
-const V='3db362a5a2';let busy=0;
+const V='df56470bba';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
