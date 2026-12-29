@@ -155,7 +155,7 @@ dialog input,dialog textarea{min-height:46px;padding:9px 13px;border:0;border-ra
 <div id="sets" class="tx" role="group" aria-label="Series"></div>
 <div id="tools"><button id="quick" class="tx" aria-pressed="false">Marcar de un toque</button><button id="copy" class="tx">Copiar lista</button><select id="sort" aria-label="Orden"><option value="num">Por número</option><option value="hi">Más caras primero</option><option value="lo">Más baratas primero</option><option value="az">Por nombre</option></select><p id="st"></p></div>
 <div id="L"></div>
-<footer><p id="foot"></p><div class="tx"><button id="exp">Descargar copia de seguridad</button><button id="imp">Restaurar copia</button><button id="del" hidden>Borrar esta colección</button></div><input type="file" id="file" accept=".json" hidden></footer></main>
+<footer><p id="foot"></p><div class="tx"><button id="sin">Sincronizar celu y PC</button><button id="exp">Descargar copia de seguridad</button><button id="imp">Restaurar copia</button><button id="del" hidden>Borrar esta colección</button></div><input type="file" id="file" accept=".json" hidden></footer></main>
 <div id="toast" role="status"><span></span><button>Deshacer</button></div>
 <dialog id="box" aria-label="Carta en grande"><div class="bi" id="bw"></div><div class="side"><h2 id="bn"></h2><p id="bs"></p><p class="pr" id="bp"></p><p id="bx"></p><p id="bl"></p><div class="row"><button id="bpv">Anterior</button><button id="bnx">Siguiente</button></div><button id="cl" autofocus>Cerrar</button></div></dialog>
 <style>
@@ -183,9 +183,18 @@ dialog input,dialog textarea{min-height:46px;padding:9px 13px;border:0;border-ra
 .bu{display:grid;gap:8px}.bu .rs{display:grid;gap:6px}.bu .rs button{text-align:left;padding-block:8px}.bu .rs span{color:var(--dim)}
 .fa{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
 @media(max-width:600px){#cam{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.ch{padding:18px 16px 10px}.cb{padding-inline:16px}.cf{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.it{grid-template-columns:1fr 1fr;gap:10px}.it .in{grid-column:1/-1}}
+#sy{width:560px}#sy form{padding:24px;display:grid;gap:16px}#sy h2{font-size:32px;margin:0}#sy p{margin:0}#sy ol{margin:14px 0 0;padding-left:22px;display:grid;gap:14px}#sy [hidden]{display:none}#sy .row{display:flex;gap:10px}#sy .row button{flex:1}
+#sa{display:grid;place-items:center;min-height:46px;margin-top:8px;border-radius:5px;background:var(--up);color:var(--ink);font-weight:600;text-decoration:none}#sk{margin-top:8px;-webkit-text-security:disc}#sy #so{background:var(--red);color:var(--onp)}
 </style>
 <dialog id="cam" aria-labelledby="ct"><div class="ch"><h2 id="ct"></h2><p id="cp" role="status"></p></div><div class="cb" id="cb"></div><div class="cf"><button id="cx">Cancelar</button><button id="cy" class="ok" hidden></button></div></dialog>
 <input type="file" id="ff" accept="image/*" multiple hidden>
+<dialog id="sy" aria-labelledby="syt"><form id="sf"><h2 id="syt">Celu y PC iguales</h2>
+<div id="s0"><p>Marcás en un aparato y aparece en el otro. Se hace una vez en cada uno.</p>
+<ol><li>Abrí GitHub con tu cuenta. El nombre y el permiso ya van puestos.<a id="sa" target="_blank" rel="noopener">Abrir GitHub</a></li>
+<li>En "Repository access" elegí "Only select repositories" y después <b>mis-colecciones-datos</b>. En "Permissions" tiene que figurar "Contents: Read and write".</li>
+<li>Abajo de todo tocá "Generate token" y copiá la clave.</li>
+<li>Pegala acá.<input id="sk" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Clave de GitHub" placeholder="github_pat_…"></li></ol></div>
+<p id="se" role="status"></p><div class="row"><button type="button" id="sc">Cerrar</button><button type="button" id="sd">Desconectar este aparato</button><button id="so">Conectar</button></div></form></dialog>
 <dialog id="add"><form id="af"><h2>Nueva colección</h2><label>Nombre de la colección<input id="an" maxlength="80" autocomplete="off" placeholder="Spider-Man Premium 1996"></label>
 <div class="row"><button type="button" id="n1">Sacar foto</button><button type="button" id="n2">Elegir una foto</button></div>
 <input type="file" id="nc" accept="image/*" capture="environment" hidden><input type="file" id="ng" accept="image/*" hidden>
@@ -1038,7 +1047,19 @@ try{if(!localStorage.getItem('mis-colecciones-por-comprar-4')){const g='ultra95/
 try{if(!localStorage.getItem('mis-colecciones-magic-1')){if(!st.on.includes('ma26-magic-memories'))st.on.push('ma26-magic-memories');localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-magic-1','1')}}catch{}
 // Gold Vault: la agregó Facu (29/12/2026). Entra una sola vez.
 try{if(!localStorage.getItem('mis-colecciones-boveda-1')){if(!st.on.includes('bt27-gold-vault'))st.on.push('bt27-gold-vault');localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-boveda-1','1')}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
+// ---- Sincronización entre aparatos: LOG guarda el último cambio de cada carta y colección con su hora; al juntar dos aparatos gana lo más nuevo.
+const SY='mis-colecciones-sinc',GR=['m','own','on'],rango=v=>v=='g'?3:v=='w'?2:v?1:0;
+let LOG=null;
+const leerLog=()=>{try{const o=JSON.parse(localStorage.getItem(SY));return o&&GR.every(g=>o[g]&&typeof o[g]=='object')?o:null}catch{return null}};
+const ahora=()=>{const o={m:{},own:{},on:{}};for(const x in st.want)if(st.want[x])o.m[x]='w';for(const x in st.got)if(st.got[x])o.m[x]='g';for(const c of st.own)o.own[c.id]=c;for(const i of st.on)o.on[i]=1;return o};
+const gana=(a,b)=>!b||a[1]>b[1]||(a[1]==b[1]&&rango(a[0])>rango(b[0]));
+function anotar(t=Date.now()){const A=ahora();for(const g of GR)for(const x of new Set([...Object.keys(A[g]),...Object.keys(LOG[g])])){const v=A[g][x]||0,e=LOG[g][x];if(e?JSON.stringify(e[0])!=JSON.stringify(v):v)LOG[g][x]=[v,e?Math.max(t,e[1]+1):t]}}
+function unir(R){let n=0;if(R)for(const g of GR)for(const x in R[g]||{}){const e=R[g][x];if(Array.isArray(e)&&typeof e[1]=='number'&&(g!='own'||!e[0]||Array.isArray(e[0].cards))&&gana(e,LOG[g][x])){if(JSON.stringify(e[0])!=JSON.stringify(LOG[g][x]?.[0]||0))n++;LOG[g][x]=e}}return n}
+function aplicar(){st.got={};st.want={};for(const x in LOG.m){const v=LOG.m[x][0];if(v=='g')st.got[x]=1;else if(v=='w')st.want[x]=1}
+  const orden=(ya,g)=>[...ya.filter(i=>LOG[g][i]?.[0]),...Object.keys(LOG[g]).filter(i=>LOG[g][i][0]&&!ya.includes(i))];st.on=orden(st.on,'on');st.own=orden(st.own.map(c=>c.id),'own').map(i=>LOG.own[i][0])}
+{const L0=leerLog();LOG=L0||{m:{},own:{},on:{}};let hay=0;try{hay=!!JSON.parse(localStorage.getItem(KEY))}catch{}if(L0&&!hay)aplicar();else anotar(L0?Date.now():1)}
+const guardar=()=>{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(SY,JSON.stringify(LOG))};
+const save=()=>{anotar();if(unir(leerLog()))aplicar();try{guardar();programar(900)}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
 // spider94 y otras: sacadas a pedido de Facu (29/12/2026), no las compra. La de 1994 vuelve si la suma desde "+ Nueva" (st.on), con sus marcas.
 const FIJAS=[spider],all=()=>[spider,...[spider94,...topps].filter(c=>st.on.includes(c.id)),...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
 const txt=c=>has(c)?'La tengo ✓':want(c)?'Ya la compré':'La conseguí';
@@ -1304,11 +1325,43 @@ $('an').oninput=sugerir;$('nr').onclick=async e=>{const b=e.target.closest('butt
 $('nr').addEventListener('error',e=>e.target.remove(),true);
 function limpiarNueva(){$('an').placeholder=mundoDe(col())=='topps'?'Match Attax Showboat':'Spider-Man Premium 1996';nTurno++;nt++;HALL=null;$('af').reset();$('am').open=false;$('np').hidden=true;$('ni').removeAttribute('src');$('nr').innerHTML=''}
 $('add').onclose=limpiarNueva;
-draw();entrar();document.fonts?.ready.then(()=>telas());
+// Las marcas viajan por un repositorio privado de su GitHub, con una clave que solo sirve para ese repositorio y queda guardada en cada aparato.
+const TK='mis-colecciones-clave',REPO='Prozeai/mis-colecciones-datos',API='https://api.github.com/repos/'+REPO,ARCH=API+'/contents/marcas.json';
+let clave='',reloj=0,vuelta=null,otra=0,et='',ult=null,sha='',mal='';try{clave=localStorage.getItem(TK)||''}catch{}
+function programar(t){if(!clave)return;clearTimeout(reloj);reloj=setTimeout(sinc,t)}
+const pedir=(u,o={},k=clave)=>fetch(u,{cache:'no-store',...o,signal:AbortSignal.timeout(20000),headers:{Authorization:'Bearer '+k,Accept:'application/vnd.github+json',...o.headers}});
+const a64=t=>{const B=new TextEncoder().encode(t);let r='';for(let i=0;i<B.length;i+=32768)r+=String.fromCharCode(...B.subarray(i,i+32768));return btoa(r)},de64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const falloSy=(t,c)=>Object.assign(Error(t),{clave:c});
+const MAL={401:'La clave no sirve o venció. Creá una nueva.',403:'A la clave le falta el permiso de escritura ("Contents": Read and write).',404:'La clave no llega a "mis-colecciones-datos". Creala de nuevo eligiendo ese repositorio.'};
+async function traer(){const r=await pedir(ARCH,et?{headers:{'If-None-Match':et}}:{});if(r.status==304)return;
+  if(r.status==404){const q=await pedir(API);if(!q.ok)throw falloSy(MAL[q.status]||'GitHub no responde.',MAL[q.status]&&q.status!=403);ult={};sha='';et='';return}
+  if(!r.ok)throw falloSy(MAL[r.status]||'GitHub no responde.',r.status==401);
+  const o=await r.json(),t=o.content?de64(o.content):await(await pedir(ARCH,{headers:{Accept:'application/vnd.github.raw+json'}})).text();ult=JSON.parse(t);sha=o.sha;et=r.headers.get('ETag')||''}
+function sinc(){if(!clave)return Promise.resolve();if(vuelta){otra=1;return vuelta}clearTimeout(reloj);return vuelta=(async()=>{try{
+  for(let n=0;;n++){await traer();const h=unir(leerLog())+unir(ult);if(h)aplicar();guardar();if(h)draw();
+    if(!GR.some(g=>Object.keys(LOG[g]).some(x=>gana(LOG[g][x],ult[g]?.[x]))))break;
+    const T=JSON.stringify(LOG),r=await pedir(ARCH,{method:'PUT',body:JSON.stringify({message:'Marcas',content:a64(T),...(sha?{sha}:{})})});
+    if(r.ok){sha=(await r.json()).content.sha;ult=JSON.parse(T);et='';break}
+    if(![409,422].includes(r.status)||n>4)throw falloSy(MAL[r.status]||'GitHub no responde.',r.status==401||r.status==403);et='';await new Promise(z=>setTimeout(z,400*(n+1)+Math.random()*400))}
+  mal=''}catch(e){const m=e.clave?e.message:e.name=='TypeError'||e.name=='TimeoutError'?'Sin conexión':e.message;if(e.clave&&mal!=m)aviso(m);mal=m;if(!e.clave)programar(30000)}
+  finally{vuelta=null;estado();if(otra){otra=0;programar(300)}}})()}
+const estado=()=>{$('sin').textContent=!clave?'Sincronizar celu y PC':mal=='Sin conexión'?'Sin conexión: se sincroniza después':mal?'Sincronización frenada':'Sincronizado'};
+const verSy=()=>{$('s0').hidden=$('so').hidden=!!clave&&!mal.includes('lave');$('sd').hidden=!clave;$('sk').value='';$('se').textContent=clave?mal||'Este aparato está conectado.':'';
+  $('sa').href='https://github.com/settings/personal-access-tokens/new?'+new URLSearchParams({name:'Mis colecciones '+(matchMedia('(pointer:coarse)').matches?'celu ':'PC ')+Date.now().toString(36).slice(-5),description:'Marcas de Mis colecciones',target_name:'Prozeai',expires_in:'none',contents:'write'})};
+$('sin').onclick=()=>{verSy();$('sy').showModal();if(clave)sinc().then(verSy)};$('sc').onclick=()=>$('sy').close();
+$('sd').onclick=()=>{clave=mal=et='';ult=null;clearTimeout(reloj);try{localStorage.removeItem(TK)}catch{}estado();verSy();$('se').textContent='Desconectado. Las marcas quedan en este aparato.'};
+$('sf').onsubmit=async e=>{e.preventDefault();const t=$('sk').value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(t)){$('se').textContent='Eso no parece la clave. Empieza con "github_pat_".';return}
+  $('so').disabled=true;$('se').textContent='Conectando…';await vuelta;const vieja=clave;clave=t;mal=et='';ult=null;await sinc();$('so').disabled=false;
+  if(mal){$('se').textContent=mal=='Sin conexión'?'No hay conexión. Probá de nuevo.':mal;clave=vieja;mal=vieja?mal:'';clearTimeout(reloj);estado();return}
+  try{localStorage.setItem(TK,clave)}catch{}$('sy').close();say('Conectado. Las marcas de todos tus aparatos quedan juntas.')};
+document.addEventListener('visibilitychange',()=>{if(clave)sinc()});addEventListener('online',()=>programar(0));setInterval(()=>{if(!document.hidden&&!vuelta)programar(0)},45000);
+addEventListener('storage',e=>{if(e.key==SY&&unir(leerLog())){aplicar();draw()}});
+estado();
+draw();entrar();document.fonts?.ready.then(()=>telas());programar(0);
 }
 </script>
 <script>{
-const V='cc5a6a25bf';let busy=0;
+const V='47be950425';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
