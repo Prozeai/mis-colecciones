@@ -48,6 +48,7 @@ h1{font-size:clamp(34px,5.4vw,58px);line-height:1;margin:0 0 18px;font-weight:80
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
 .sets{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px;margin:-3px}
 .sets button{flex:none;white-space:nowrap}
+.sets .ex{border-style:dashed;margin-left:14px}
 .sets span{color:var(--dim);margin-left:6px;font-variant-numeric:tabular-nums}
 .sets [aria-pressed=true],.seg [aria-pressed=true]{background:var(--ink);color:#12132b;border-color:var(--ink);font-weight:600}
 .sets [aria-pressed=true] span{color:#44466f}
@@ -700,15 +701,17 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este
 const FIJAS=[spider,spider94],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
 const txt=c=>has(c)?'✓ La tengo':want(c)?'Ya la compré':'Marcar como conseguida';
 const label=c=>c.num?'#'+c.num:'';
+// Series aparte: se ven y se marcan, pero no cuentan para completar la colección (pedido de Facu, 29/12/2026).
+const APARTE=['UltraPrint'],extra=c=>col()==spider&&APARTE.includes(c.set);
 function stats(){
-  const C=col().cards,g=C.filter(has),sum=a=>'$'+a.reduce((t,c)=>t+(c.price||0),0).toFixed(2);
-  $('s1').textContent=g.length+' de '+C.length;$('s2').textContent=sum(g);$('s3').textContent=sum(C.filter(c=>!has(c)));const W=C.filter(want);$('s4').textContent=W.length;$('s4t').textContent=W.length?'por comprar · '+sum(W):'por comprar';$('pb').style.width=(C.length?g.length/C.length*100:0)+'%';
-  const S=[...new Set(C.map(c=>c.set))].filter(Boolean),cnt=a=>`<span>${a.filter(has).length}/${a.length}</span>`;
-  $('sets').innerHTML=S.length>1?`<button data-s="" aria-pressed="${!set}">Todas las series${cnt(C)}</button>`+S.map(s=>`<button data-s="${esc(s)}" aria-pressed="${s==set}">${esc(s)}${cnt(C.filter(c=>c.set==s))}</button>`).join(''):'';
+  const T=col().cards,C=T.filter(c=>!extra(c)),g=C.filter(has),sum=a=>'$'+a.reduce((t,c)=>t+(c.price||0),0).toFixed(2);
+  $('s1').textContent=g.length+' de '+C.length;$('s2').textContent=sum(g);$('s3').textContent=sum(C.filter(c=>!has(c)));const W=T.filter(want);$('s4').textContent=W.length;$('s4t').textContent=W.length?'por comprar · '+sum(W):'por comprar';$('pb').style.width=(C.length?g.length/C.length*100:0)+'%';
+  const S=[...new Set(C.map(c=>c.set))].filter(Boolean),X=[...new Set(T.filter(extra).map(c=>c.set))],cnt=a=>`<span>${a.filter(has).length}/${a.length}</span>`;
+  $('sets').innerHTML=S.length>1?`<button data-s="" aria-pressed="${!set}">Todas las series${cnt(C)}</button>`+S.map(s=>`<button data-s="${esc(s)}" aria-pressed="${s==set}">${esc(s)}${cnt(C.filter(c=>c.set==s))}</button>`).join('')+X.map(s=>`<button class="ex" data-s="${esc(s)}" aria-pressed="${s==set}" title="No cuenta para completar la colección">Aparte: ${esc(s)}${cnt(T.filter(c=>c.set==s))}</button>`).join(''):'';
 }
 function grid(){
   const q=$('q').value.trim().toLowerCase(),O=[...new Set(col().cards.map(c=>c.set))];
-  list=col().cards.filter(c=>(!set||c.set==set)&&(f=='all'||(f=='want'?want(c):has(c)==(f=='yes')))&&(!q||(/^#?\d+$/.test(q)?c.num==+q.replace('#',''):(c.name+' '+c.set).toLowerCase().includes(q))));
+  list=col().cards.filter(c=>(set?c.set==set:!extra(c)||f=='want'||(q&&f!='no'))&&(f=='all'||(f=='want'?want(c):has(c)==(f=='yes')))&&(!q||(/^#?\d+$/.test(q)?c.num==+q.replace('#',''):(c.name+' '+c.set).toLowerCase().includes(q))));
   const P=(c,d)=>c.price==null?d:c.price;
   list.sort({num:(a,b)=>O.indexOf(a.set)-O.indexOf(b.set)||a.num-b.num,hi:(a,b)=>P(b,-1)-P(a,-1),lo:(a,b)=>P(a,1e9)-P(b,1e9),az:(a,b)=>a.name.localeCompare(b.name)||a.num-b.num}[st.sort]);
   $('grid').innerHTML=list.map((c,i)=>`<article class="c${has(c)?' on':want(c)?' wa':''}" data-i="${i}"><button class="pic" aria-label="Ver ${esc(c.name)} en grande">${c.img?`${c.crop?`<span class="cr${c.crop.ar>1?' ap':''}" style="aspect-ratio:${c.crop.ar}">`:''}<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${esc(chica(c.img))}"${c.alt?` data-alt="${esc(c.alt)}"`:''} alt=""${c.crop?` style="${c.crop.img}"`:''}>${c.crop?'</span>':''}`:'<em>Sin imagen</em>'}${c.ref?`<i class="ref">${esc(c.ref)}</i>`:''}</button><b>${esc(c.name)}</b><div class="m"><span>${esc([label(c),c.set].filter(Boolean).join(' · '))}</span><strong>${usd(c.price)}</strong></div><div class="bs"><button class="mk" aria-pressed="${has(c)}">${txt(c)}</button><button class="wt" title="Por comprar" aria-label="Por comprar" aria-pressed="${want(c)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></button></div></article>`).join('');
@@ -867,7 +870,7 @@ draw();
 }
 </script>
 <script>{
-const V='bf184f2f22';let busy=0;
+const V='b7b4dd7d72';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
