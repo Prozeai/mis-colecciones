@@ -472,7 +472,8 @@ u|0|Scorpion||u-scorpion||e:9IoAAeSwa1trKKus:0.3 0.3 0.3 0.3 1.5233||ultra
 u|0|Spider-Man (Dave DeVries)||u-spider-man-devries||e:3yoAAeSwo~5rLDQr:7.3 14.0 4.4 11.0 1.3234||ultra
 u|0|Spider-Man (Peter Scanlan)||u-spider-man-scanlan||e:6oUAAeSwf0lrHzQp:12.5 24.2 10.3 24.3 1.0000||ultra
 u|0|Venom||u-venom||e:l-gAAeSwtIlqvIcg:23.8 35.3 17.8 36.5 0.7500||ultra
-u|0|Vulture||u-vulture||e:Av4AAeSwhfFrK5DZ:6.7 14.5 5.0 11.0 1.3234||ultra`,WHEN='27 y 28/12/2026';
+u|0|Vulture||u-vulture||e:Av4AAeSwhfFrK5DZ:6.7 14.5 5.0 11.0 1.3234||ultra
+p|0|Hobgoblin||promo-hobgoblin||e:U4cAAOSwpw1iXKK4:4.2 6.6 4.7 5.3 1.3726||promo`,WHEN='27 y 28/12/2026';
 const DATA94=`b|1|Wall-Crawling|1.72|/wall-crawling-1|001|p:45c095a6c3bfe1f525f64ed3bc85614a30b3ae237cf69431c5bd49121a79dca5|Powers
 b|2|Web-Shooting (Powers)|1.47|/web-shooting-2|002|p:ref4d4dd283a4817b72419cf179f2806caaf55dcb58325a7be712783d563d2a0637|Powers
 b|3|Web-Slinging|1.25|/web-slinging-3|003|p:ref834b6a34bc3a2e20b534fc8e71b91846e83b5a891ad75cdd35f4fff994fb7175|Powers
@@ -652,11 +653,12 @@ x|4|Vulture|45.00|/vulture-gold-web-walmart-4|wm4|p:ugl7gn5jl2xiqiqg|
 x|5|Doctor Octopus|35.02|/doctor-octopus-gold-web-5|wm5|p:dlcfqxhwcq27o7uh|
 x|6|Spider-Man|24.99|/spider-man-gold-web-walmart-6|wm6|p:fyb7sqs2hwzn7kq6|`,PC94='https://www.pricecharting.com/game/marvel-1994-fleer-amazing-spider-man';
 const PC='https://www.pricecharting.com/game/marvel-1995-ultra-spider-man',IMG='https://storage.googleapis.com/images.pricecharting.com/',WIKI='https://static.wikia.nocookie.net/marvel-collectible-cards/images/';
-const SN={b:'Base',g:'Gold Foil Signature',c:'Clear Chrome',w:'Golden Web',m:'Masterpieces',h:'HoloBlast',r:'Ralston Foods',u:'UltraPrint'},SETS=Object.values(SN);
+const SN={b:'Base',g:'Gold Foil Signature',c:'Clear Chrome',w:'Golden Web',m:'Masterpieces',h:'HoloBlast',r:'Ralston Foods',u:'UltraPrint',p:'Promo'},SETS=Object.values(SN);
 const foto=x=>!x?'':x[0]=='e'?'https://i.ebayimg.com/images/g/'+x.split(':')[1]+'/s-l1600.webp':x[0]=='w'?WIKI+x.slice(2)+'-f.png/revision/latest':IMG+x.slice(2)+'/1600.jpg';
 const REF={comun:['Foto de la versión común','No hay un escaneo limpio de esta Gold Foil: la foto es de la versión común, que tiene el mismo dibujo. La Gold Foil suma la firma del artista y el sello "Gold Foil Signature Series" en dorado.'],
   ralston:['Foto de la versión Ralston','No hay un escaneo limpio de esta ClearChrome: la foto es de la Ralston Foods, que tiene el mismo dibujo impreso en cartón.'],
   firmada:['Foto de la versión firmada','No hay un escaneo limpio de la común de esta carta: la foto es de la Gold Foil, que tiene el mismo dibujo más la firma y el sello dorados.'],
+  promo:['Promo de cartón','Carta promocional de cartón, sin número y sin brillo. Venía en una plancha de 4 (Black Cat, Hobgoblin, Venom y Spider-Man) en revistas de 1995: Wizard 46, Combo 6 y Collect de julio. Se distingue de la Golden Web por la firma "Julie ©94" en el hombro y porque "Julie Bell" está en dorado.'],
   ultra:['Carta gigante','La UltraPrint es una carta gigante (16,5 x 25,4 cm), sin número. Venía un juego de 10 por cada cajón de cajas. Comparte el dibujo con una Golden Web o una Masterpieces, pero es otra carta: abajo del logo dice "UltraPrints".']};
 // Recorte de una foto (sin object-view-box, que no anda en iPhone): marco con la forma de la carta y la foto corrida adentro.
 const recorte=([t,r,b,l,h])=>{const w=100-l-r,a=100-t-b;return{ar:(w/(a*h)).toFixed(4),img:`position:absolute;max-width:none;max-height:none;object-fit:fill;width:${(1e4/w).toFixed(2)}%;height:${(1e4/a).toFixed(2)}%;left:${(-l/w*100).toFixed(2)}%;top:${(-t/a*100).toFixed(2)}%`}};
@@ -706,12 +708,14 @@ try{if(!localStorage.getItem('mis-colecciones-por-comprar-1')){const K=['ref9197
 try{if(!localStorage.getItem('mis-colecciones-por-comprar-2')){'kt7rlj5itoub3f7s b5csfzd2i7azvc5d ipvitnnawx4f7qbn refea6a7b4a2efd381a35bc764fb634162e27397edaa583c2f91c0a9982d33c3842 zmnvhbdfjop4cra2 6q7u2aukhwb24zdh m7rekttjlvpdosmd fc7bdht4faf6r3tu bh55jz3kmyk4fntd'.split(' ').forEach(i=>{if(!st.got['ultra95/'+i])st.want['ultra95/'+i]=1});localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-2','1')}}catch{}
 // Lo mismo con las 10 de otras colecciones.
 try{if(!localStorage.getItem('mis-colecciones-por-comprar-3')){otras.cards.forEach(c=>{if(!st.got['otras/'+c.id])st.want['otras/'+c.id]=1});localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-3','1')}}catch{}
+// La Hobgoblin del vendedor es la promo de cartón, no la Golden Web 3.
+try{if(!localStorage.getItem('mis-colecciones-por-comprar-4')){const g='ultra95/ref91971d22be146b4e5ea81ddd1528ad204f02c90479192a59a95dd2b154000770',p='ultra95/promo-hobgoblin';if(st.want[g]&&!st.got[p]){delete st.want[g];st.want[p]=1}localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-4','1')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
 const FIJAS=[spider,spider94,otras],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
 const txt=c=>has(c)?'La tengo ✓':want(c)?'Ya la compré':'La conseguí';
 const label=c=>c.num?'#'+c.num:'';
 // Series aparte: se ven y se marcan, pero no cuentan para completar la colección (pedido de Facu, 29/12/2026).
-const APARTE=['UltraPrint'],extra=c=>col()==spider&&APARTE.includes(c.set);
+const APARTE=['UltraPrint','Promo'],extra=c=>col()==spider&&APARTE.includes(c.set);
 // ---- Pantalla: el mural ----
 const G=window.gsap,calm=!G||matchMedia('(prefers-reduced-motion:reduce)').matches,BASE=c=>c.set||'Cartas';
 let quick=false,carta=null;
@@ -912,7 +916,7 @@ draw();entrar();document.fonts?.ready.then(()=>telas());
 }
 </script>
 <script>{
-const V='9ca579037b';let busy=0;
+const V='cdc69c7a81';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
