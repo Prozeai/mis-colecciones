@@ -711,7 +711,8 @@ try{if(!localStorage.getItem('mis-colecciones-por-comprar-3')){otras.cards.forEa
 // La Hobgoblin del vendedor es la promo de cartón, no la Golden Web 3.
 try{if(!localStorage.getItem('mis-colecciones-por-comprar-4')){const g='ultra95/ref91971d22be146b4e5ea81ddd1528ad204f02c90479192a59a95dd2b154000770',p='ultra95/promo-hobgoblin';if(st.want[g]&&!st.got[p]){delete st.want[g];st.want[p]=1}localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-4','1')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
-const FIJAS=[spider,spider94,otras],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
+// spider94 y otras: sacadas a pedido de Facu (29/12/2026), no las compra. Para que vuelvan: [spider,spider94,otras].
+const FIJAS=[spider],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
 const txt=c=>has(c)?'La tengo ✓':want(c)?'Ya la compré':'La conseguí';
 const label=c=>c.num?'#'+c.num:'';
 // Series aparte: se ven y se marcan, pero no cuentan para completar la colección (pedido de Facu, 29/12/2026).
@@ -916,7 +917,7 @@ draw();entrar();document.fonts?.ready.then(()=>telas());
 }
 </script>
 <script>{
-const V='cdc69c7a81';let busy=0;
+const V='7315669888';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
