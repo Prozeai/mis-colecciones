@@ -92,63 +92,27 @@ dialog input,dialog textarea{min-height:46px;padding:9px 13px;border:0;border-ra
 [data-tema=topps] .k b{font:400 25px/1.1 var(--fd);left:9px;bottom:6px}[data-tema=topps] .k.sel{border-radius:5px}
 .foil{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:5px}.foil:before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 30%,#8ff0c999 40%,#fff6 47%,#9fc6ff99 52%,#f3a8e299 60%,transparent 70%);transform:translateX(var(--fx,-70%))}
 @media(max-width:820px){[data-tema=topps] #act #ok{font-size:21px}[data-tema=topps] #cols button{font-size:18px}[data-tema=topps] #cols button:not([aria-pressed=true]):not(#new){color:var(--off);opacity:1}[data-tema=topps] #cols #new{font-size:16px}[data-tema=topps] section h2{font-size:27px}[data-tema=topps] .g{grid-template-columns:repeat(var(--kn,3),1fr);gap:10px}[data-tema=topps] #t,[data-tema=topps] #t.lar{font-size:22px;line-height:1.2}[data-tema=topps] .k b{font-size:22px}[data-tema=topps] #p{box-shadow:0 -10px 24px #0007}}
-#aro,#tn,#nm,#nota{display:none}#pl{display:contents}#pl>*,.tt>*{position:relative}:root{--pw:max(360px,33vw)}
-/* Los otros inserts: la textura del fondo sale de sus cartas (fotos/t-*.webp) */
-[data-tx] #p{background:linear-gradient(color-mix(in srgb,var(--red) 90%,transparent),color-mix(in srgb,var(--red) 22%,transparent) 26% 58%,color-mix(in srgb,var(--red) 93%,transparent) 76%),var(--tx) center/cover}[data-tx] #p:before{opacity:.2}
-[data-tx] #w{background:linear-gradient(color-mix(in srgb,var(--bg) 88%,transparent),var(--bg) 460px),var(--tx) top/100% auto no-repeat}[data-tx] #bar{background:color-mix(in srgb,var(--bg) 93%,transparent)}
-/* Gold Vault: cuero dorado, aro de la bóveda, trama, placa y escudo recortados de las cartas */
-[data-piel=boveda]{--fd:Goldman,"Arial Black",sans-serif;--ink:#f8efdc;--dim:#a9adbd;--got:#f3cf7c;--cuero:url("fotos/gv-cuero.webp");--trama:url("fotos/gv-trama.webp");--tinta:#2a1703}
+/* Gold Vault: granate y dorado de la carta, letra de caja fuerte, un ribete de cuero y el escudo chico */
+[data-piel=boveda]{--fd:Goldman,"Arial Black",sans-serif;--ink:#f8efdc;--dim:#a9adbd;--got:#f3cf7c}
 [data-piel=boveda] .big,[data-piel=boveda] dialog h2{text-transform:uppercase;letter-spacing:-.02em;line-height:1}
-[data-piel=boveda] #p{background:var(--trama) center/420px}[data-piel=boveda] #p:before{display:none}
-[data-piel=boveda] #w{background:linear-gradient(#0a102299,#0a1022 720px),var(--trama) 0 0/420px}[data-piel=boveda] #bar{background:#0a1022f0}
-[data-piel=boveda] #cols button{font-size:20px}[data-piel=boveda] #cols #new{font-size:16px}[data-piel=boveda] section h2,[data-piel=boveda] .side h2{font-size:34px}
-[data-piel=boveda] section h2{background:var(--cuero) 0 0/520px;-webkit-background-clip:text;background-clip:text;color:transparent}[data-piel=boveda] h2 small{color:var(--dim)}
-[data-piel=boveda] .k b{font-size:21px}[data-piel=boveda] .k.on .i{box-shadow:0 0 0 2px var(--got),0 0 22px #f3cf7c55}[data-piel=boveda] .k.sel{outline-color:var(--got)}[data-piel=boveda] .tx [aria-pressed=true]{box-shadow:inset 0 -3px var(--got)}
-[data-piel=boveda] #act button{background:#0a1022;color:#f3cf7c}[data-piel=boveda] #bq{background:#2a170322;color:var(--tinta)}[data-piel=boveda] #bq[aria-pressed=true]{background:#8a1636;color:#f3cf7c}
-[data-piel=boveda] #act #ok{font-size:calc(var(--pw)*.036);white-space:nowrap}
-@media(min-width:821px){
-[data-piel=boveda] #p{padding:0}
-[data-piel=boveda] #cnt{z-index:2;margin:0 5%;height:calc(var(--pw)*.235);padding:0 0 calc(var(--pw)*.03);justify-content:center;gap:16px;color:var(--tinta);background:linear-gradient(#fff3,#0000 30%,#0003),var(--cuero) center/760px;clip-path:polygon(0 0,100% 0,100% 45%,91% 66%,84% 66%,78% 100%,22% 100%,16% 66%,9% 66%,0 45%)}
-[data-piel=boveda] #cnt .n{font-size:calc(var(--pw)*.17)}[data-piel=boveda] #cnt .f{font-size:calc(var(--pw)*.052);line-height:1.02}
-[data-piel=boveda] #v{padding:calc(var(--pw)*.05) 0}[data-piel=boveda] #card{height:auto;width:min(64%,calc((100vh - var(--pw)*.86)*.714));aspect-ratio:5/7}
-[data-piel=boveda] #aro{display:block;position:absolute;left:50%;top:50%;width:calc(var(--pw)*1.24);aspect-ratio:1;translate:-50% -50%}
-#aro b{position:absolute;inset:0}#aro b:before{content:"";position:absolute;inset:0;background:url("fotos/gv-aro.webp") center/contain no-repeat;rotate:var(--dial,0deg)}#aro b:first-child{filter:brightness(.34) saturate(.7)}#aro b:last-child{-webkit-mask:conic-gradient(#000 calc(var(--av)*360deg),transparent 0);mask:conic-gradient(#000 calc(var(--av)*360deg),transparent 0)}
-[data-piel=boveda] #pl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;position:relative;z-index:2;margin:0 2.5%;height:calc(var(--pw)*.52);align-content:start;padding:0 22% 0;border:solid transparent;border-width:0;border-image:url("fotos/gv-placa.webp") 112 178 6 178 fill/calc(var(--pw)*.265) calc(var(--pw)*.42) 8px/0 stretch}
-[data-piel=boveda] .tt{display:contents}[data-piel=boveda] #t,[data-piel=boveda] #t.lar{grid-column:1/-1;height:calc(var(--pw)*.128);margin:calc(var(--pw)*.105) -30px calc(var(--pw)*.012);display:grid;place-items:center;text-align:center;font-size:calc(var(--pw)*.047);color:#fbeecb;white-space:nowrap;text-shadow:0 1px 3px #40000f}
-[data-piel=boveda] #d{grid-column:1;grid-row:2;color:var(--tinta);margin:5px 0 0 52px;flex-direction:column;align-items:center;gap:0;font-size:14px;line-height:1.3;white-space:nowrap}[data-piel=boveda] #bq{grid-column:2;grid-row:2;width:44px;padding:0;justify-content:center}[data-piel=boveda] #bq span{display:none}
-[data-piel=boveda] #act{grid-column:1/-1;margin-top:8px;grid-template-columns:44px 1fr 44px;gap:6px}[data-piel=boveda] #act button{height:calc(var(--pw)*.105);font-size:22px}
-[data-piel=boveda] #w:before{content:"";position:absolute;right:30px;top:9px;width:52px;height:52px;background:url("fotos/gv-escudo.webp") center/contain no-repeat}
-}
-/* Magic Memories: el panel es la carta. Marco y papel recortados de las cartas; las que faltan están en sepia y se revelan */
-[data-piel=memoria]{--bg:#1b120e;--red:#cdbfb1;--onp:#2a1613;--vino:#74191c;--papel:url("fotos/mm-papel.webp");--got:#f1e6da}
-[data-piel=memoria] #p:before{display:none}[data-piel=memoria] #w{background:linear-gradient(#1b120ef0,#1b120e 700px),var(--papel)}[data-piel=memoria] #bar{background:#1b120ef2}
-[data-piel=memoria] section h2,[data-piel=memoria] #cols [aria-pressed=true]{color:#f1e6da}[data-piel=memoria] section h2{-webkit-text-stroke:6px var(--vino);paint-order:stroke fill}[data-piel=memoria] h2 small{-webkit-text-stroke:0}
-[data-piel=memoria] .k .i{filter:grayscale(1) sepia(.7) hue-rotate(-16deg) saturate(1.1) brightness(.5);transition:filter 1.5s ease-out}[data-piel=memoria] .k.sel{outline-color:#f1e6da}[data-piel=memoria] .k .foil{display:none}
-[data-piel=memoria] #act #ok{background:var(--vino);color:#fbf1e3}[data-piel=memoria] #bq{background:#74191c1c;color:var(--vino)}[data-piel=memoria] #bq[aria-pressed=true]{background:var(--buy);color:#2b1d00}
-@media(min-width:821px){
-[data-piel=memoria] #p{background:none;padding:calc(var(--pw)*.29) calc(var(--pw)*.1) calc(var(--pw)*.31);border:solid transparent;border-width:0;border-image:url("fotos/mm-marco.webp") 310 324 312 324 fill/calc(var(--pw)*.3163) calc(var(--pw)*.3306) calc(var(--pw)*.3184)/0 stretch;isolation:isolate}
-[data-piel=memoria] body{background:var(--bg) }[data-piel=memoria] #p:after{content:"";position:absolute;inset:calc(var(--pw)*.2) 6% calc(var(--pw)*.31);z-index:-1;background:radial-gradient(closest-side,#2a1a13 20%,#2a1a13cc 55%,transparent);mix-blend-mode:multiply}
-[data-piel=memoria] #cnt,[data-piel=memoria] #tn{position:absolute;top:calc(var(--pw)*.184);left:17.55%;width:calc(var(--pw)*.18);aspect-ratio:1;translate:-50% -50%;display:grid;place-content:center;justify-items:center;gap:0;color:var(--vino);text-align:center}
-[data-piel=memoria] #tn{left:82.45%}[data-piel=memoria] #cnt .n,[data-piel=memoria] #tn b{font-size:calc(var(--pw)*.105);font-weight:400;line-height:.86}[data-piel=memoria] #cnt .f{font-size:0}[data-piel=memoria] #cnt .f:after,[data-piel=memoria] #tn:after{content:"faltan";font:600 calc(var(--pw)*.03)/1.1 "Instrument Sans",sans-serif;letter-spacing:0;color:#2a1613}[data-piel=memoria] #tn:after{content:"tengo"}
-[data-piel=memoria] #v{padding:0 0 calc(var(--pw)*.03)}[data-piel=memoria] .tt{justify-content:center}[data-piel=memoria] #t,[data-piel=memoria] #t.lar{font-size:calc(var(--pw)*.078);text-align:center;color:var(--vino);line-height:1;text-shadow:0 1px 0 #fff7}
-[data-piel=memoria] #bq{position:absolute;left:36.5%;bottom:calc(var(--pw)*.035);translate:-50% 0;width:44px;height:44px;min-height:0;border-radius:50%;padding:0;justify-content:center;background:#e6d9cb}[data-piel=memoria] #bq[aria-pressed=true]{background:var(--buy)}[data-piel=memoria] #bq span{display:none}[data-piel=memoria] #pl .tt{position:static}
-[data-piel=memoria] #d{display:none}[data-piel=memoria] #nota{display:block;text-align:center;text-wrap:balance;font-size:clamp(14px,1.08vw,18px);line-height:1.3;margin:8px 0 10px;color:#3a2520}
-[data-piel=memoria] #act{position:static;display:block}[data-piel=memoria] #act button{position:absolute}[data-piel=memoria] #act #ok{left:50%;translate:-50% 0;bottom:calc(var(--pw)*.165);width:calc(var(--pw)*.4);height:calc(var(--pw)*.115);font-size:calc(var(--pw)*.052);border-radius:6px}
-[data-piel=memoria] #pv,[data-piel=memoria] #nx{bottom:calc(var(--pw)*.1018);width:calc(var(--pw)*.18);height:calc(var(--pw)*.18)!important;background:none!important;color:var(--vino)!important;left:17.55%;translate:-50% 0;border-radius:50%;font-size:calc(var(--pw)*.075)!important}[data-piel=memoria] #nx{left:82.45%}[data-piel=memoria] #pv:hover,[data-piel=memoria] #nx:hover{background:#74191c22!important}
-[data-piel=memoria] #nm{display:grid;place-items:center;position:absolute;left:50%;bottom:calc(var(--pw)*.0918);translate:-50% 50%;color:#f1e6da;font-size:calc(var(--pw)*.034)}
-}
-@media(max-width:820px){[data-tx] #cols,[data-tx] #m{background:linear-gradient(color-mix(in srgb,var(--red) 72%,transparent) 0 0),var(--tx) center/100vw}[data-tx] #p{background:linear-gradient(color-mix(in srgb,var(--red) 80%,transparent) 0 0),var(--tx) center/cover}[data-tx] #w,[data-piel] #w{background:none}
-[data-piel=boveda] #cols button{font-size:14px;color:#c9b27c}[data-piel=boveda] #cols [aria-pressed=true]{color:#ffe3a0}[data-piel=boveda] #cols #new{font-size:16px;color:#ffe3a0}[data-piel=boveda] section h2{font-size:24px}[data-piel=boveda] .k b{font-size:18px}
-[data-piel=boveda] #cols{background:var(--trama) 0 0/300px}[data-piel=boveda] #m{position:relative;background:url("fotos/gv-escudo.webp") calc(100% - 128px) 50%/44px no-repeat,url("fotos/gv-aro.webp") calc(100% - 94px) 50%/84px no-repeat,var(--trama) 0 -40px/300px;color:#f3cf7c;padding:10px 14px 16px}[data-piel=boveda] #m .n{font-size:74px;background:var(--cuero) center/400px;-webkit-background-clip:text;background-clip:text;color:transparent}[data-piel=boveda] #m .f{font-size:20px}[data-piel=boveda] #cols.mu #new{top:calc(100% - 2px);text-shadow:0 0 6px #000,0 0 3px #000}
-[data-piel=boveda] #p{background:linear-gradient(#fff4,#0000 14%,#0002),var(--cuero) center/620px;box-shadow:0 -3px #8a1636,0 -12px 24px #000a!important}[data-piel=boveda] .tt{background:#8a1636;border-radius:4px;padding-left:10px;min-height:40px}[data-piel=boveda] #t,[data-piel=boveda] #t.lar{font-size:17px;color:#fbeecb;padding:0}[data-piel=boveda] #bq,[data-piel=boveda] #bq[aria-pressed=true]{color:#fbeecb;background:none;margin:0}[data-piel=boveda] #bq[aria-pressed=true]{color:var(--buy)}[data-piel=boveda] #d{color:var(--tinta)}[data-piel=boveda] #act #ok{font-size:16px}
-[data-piel=memoria] #cols,[data-piel=memoria] #m{background:var(--papel)}[data-piel=memoria] #cols button{color:#7d675b}[data-piel=memoria] #cols [aria-pressed=true],[data-piel=memoria] #cols #new,[data-piel=memoria] #m{color:var(--vino)}
-[data-piel=memoria] #m{position:relative;padding-bottom:26px}[data-piel=memoria] #m:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:linear-gradient(#0000,#0003),url("fotos/mm-marco.webp") 50% 100%/132% auto}
-[data-piel=memoria] #p{background:linear-gradient(#fff3,#0000 20%),var(--papel);color:#2a1613}[data-piel=memoria] #t{color:var(--vino)}[data-piel=memoria] section h2{-webkit-text-stroke-width:5px}}
+[data-piel=boveda] #act #ok{font-size:21px}[data-piel=boveda] #cols button{font-size:20px}[data-piel=boveda] #cols #new{font-size:16px}[data-piel=boveda] section h2,[data-piel=boveda] .side h2{font-size:32px}
+[data-piel=boveda] #cnt .n{font-size:clamp(80px,9.5vw,150px)}[data-piel=boveda] #cnt .f{font-size:clamp(20px,2vw,32px)}[data-piel=boveda] #t{font-size:clamp(23px,2.1vw,34px)}[data-piel=boveda] #t.lar{font-size:clamp(20px,1.7vw,28px)}
+[data-piel=boveda] .k b{font-size:21px}[data-piel=boveda] .k.on .i{box-shadow:0 0 0 2px var(--got)}[data-piel=boveda] .k.sel{outline-color:var(--got)}[data-piel=boveda] .tx [aria-pressed=true]{box-shadow:inset 0 -3px var(--got)}
+[data-piel] #p:before{display:none}
+[data-piel=boveda] #cnt .n,[data-piel=boveda] #m .n{background:url("fotos/gv-cuero.webp") center/auto 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(min-width:821px){[data-piel=boveda] #p{border-right:9px solid;border-image:url("fotos/gv-borde.webp") 0 44 0 0/0 9px 0 0 round}[data-piel=boveda] #cnt:after{content:"";margin-left:auto;align-self:flex-start;width:clamp(40px,3.6vw,56px);aspect-ratio:1;background:url("fotos/gv-escudo.webp") center/contain no-repeat}}
+/* Magic Memories: papel claro, bordó y la moldura tallada del borde de la carta */
+[data-piel=memoria]{--bg:#1b120e;--red:#cfc2b5;--onp:#2a1613;--vino:#74191c;--got:#f1e6da}
+[data-piel=memoria] #cnt,[data-piel=memoria] #t{color:var(--vino)}[data-piel=memoria] #act #ok{background:var(--vino);color:#fbf1e3}[data-piel=memoria] .k.sel{outline-color:var(--got)}
+@media(min-width:821px){[data-piel=memoria] #p{background:linear-gradient(90deg,var(--red),#d9cdc1) 0 0/calc(100% - 17px) 100% no-repeat;padding-right:52px}[data-piel=memoria] #p:after{content:"";position:absolute;right:0;top:0;bottom:0;width:32px;background:url("fotos/mm-borde.webp") 0 0/100% auto round}}
+@media(max-width:820px){[data-piel=boveda] #act #ok{font-size:17px}[data-piel=boveda] #cols button{font-size:14px}[data-piel=boveda] #cols #new{font-size:16px}[data-piel=boveda] section h2{font-size:22px}[data-piel=boveda] #m .n{font-size:70px}[data-piel=boveda] #m .f{font-size:20px}[data-piel=boveda] #t,[data-piel=boveda] #t.lar{font-size:18px}[data-piel=boveda] .k b{font-size:18px}}
+@media(max-width:820px){[data-piel=memoria] #m{color:var(--vino)}[data-piel=memoria] #cols button:not(#new):not([aria-pressed=true]){color:#7d675b}
+[data-piel] #m{position:relative;padding-bottom:22px}[data-piel] #m:after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:url("fotos/gv-cuero.webp") center/auto 40px}[data-piel=memoria] #m{padding-bottom:32px}[data-piel=memoria] #m:after{height:18px;background:url("fotos/mm-borde-h.webp") 0 0/auto 100% round,var(--bg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<aside id="p"><div id="cnt" class="big"><span class="n"></span><span class="f">me<br>faltan</span></div><div id="v"><i id="aro" aria-hidden="true"><b></b><b></b></i><button id="card" aria-label="Ver la carta en grande"></button></div>
-<div id="pl"><div class="tt"><h1 id="t" class="big"></h1><button id="bq" aria-label="Por comprar" title="Por comprar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg><span>Por comprar</span></button></div><div id="d"><span></span><span></span></div><p id="nota"></p>
-<div id="act"><button id="pv" aria-label="Anterior">←</button><button id="ok" class="big"></button><button id="nx" aria-label="Siguiente">→</button></div></div><span id="tn" class="big" aria-hidden="true"><b></b></span><span id="nm" class="big" aria-hidden="true"></span></aside>
+<aside id="p"><div id="cnt" class="big"><span class="n"></span><span class="f">me<br>faltan</span></div><div id="v"><button id="card" aria-label="Ver la carta en grande"></button></div>
+<div class="tt"><h1 id="t" class="big"></h1><button id="bq" aria-label="Por comprar" title="Por comprar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg><span>Por comprar</span></button></div><div id="d"><span></span><span></span></div>
+<div id="act"><button id="pv" aria-label="Anterior">←</button><button id="ok" class="big"></button><button id="nx" aria-label="Siguiente">→</button></div></aside>
 <main id="w"><nav id="cols" aria-label="Colecciones"></nav><div id="m" class="big"><span class="n"></span><span class="f">me<br>faltan</span></div>
 <div id="bar"><div id="seg" class="tx" role="group" aria-label="Mostrar"><button data-f="no">Me faltan</button><button data-f="all">Todas</button><button data-f="yes">Tengo</button><button data-f="want">Por comprar</button></div><input id="q" type="search" placeholder="Número o nombre" aria-label="Buscar por número o nombre">
 <button id="fo" aria-label="Agregar con foto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Agregar con foto</span></button></div>
@@ -835,7 +799,7 @@ HOF7|Ronaldinho|l:HOF_7_Ronaldinho_Barcelona_Hall_of_Fame_-_Topps_Premier_League
 358|Bastian Schweinsteiger|169309
 359|Samuel Eto'o|169310
 360|Alessandro Del Piero|169311
-=heritage|Heritage|6b2560|f7ead0|160a1a|retro
+=heritage|Heritage|2f9a5b|08170e|0a120d|retro
 379|Ibrahima Konate|169330
 380|Nicolas Jackson|169331
 381|Donyell Malen|169332
@@ -902,7 +866,7 @@ CA18|Marquinhos|169449
 412|Julian Alvarez|169362
 413|Ousmane Dembele|169363
 414|Weston McKennie|169364
-=black-edge|Black Edge|2a2a2d|e9bd4f|0c0c0e|dorada
+=black-edge|Black Edge|b9a15c|12110d|0b0b0b|dorada
 BE1|Virgil van Dijk|169419
 BE2|Bukayo Saka|169420
 BE3|Lamine Yamal|169421
@@ -1077,7 +1041,6 @@ function numero(a){const b=falta(),E=document.querySelectorAll('.n');if(calm||a=
 function stats(){
   const T=col().cards,C=cuentan(),g=C.filter(has),W=T.filter(want),sum=a=>'US$ '+a.reduce((t,c)=>t+(c.price||0),0).toFixed(2);
   $('st').innerHTML=col().guia?`Tenés <b>${g.length} de ${C.length}</b>${W.length?`. Por comprar: <b>${W.length}</b>`:''}`:`Tenés <b>${g.length} de ${C.length}</b> (${sum(g)}). Lo que falta: <b>${sum(C.filter(c=>!has(c)))}</b>${W.length?`. Por comprar: <b>${W.some(c=>c.price!=null)?sum(W):W.length}</b>`:''}`;
-  document.documentElement.style.setProperty('--av',g.length/(C.length||1));$('tn').firstChild.textContent=g.length;
   $('seg').querySelector('[data-f=want]').textContent='Por comprar'+(W.length?' '+W.length:'');
   const S=[...new Set(C.map(c=>c.set))].filter(Boolean),X=[...new Set(T.filter(extra).map(c=>c.set))],cnt=a=>`<span>${a.filter(has).length}/${a.length}</span>`,b=(s,t,a,m='')=>`<button data-s="${esc(s)}" aria-pressed="${s==set}"${m}>${esc(t)}${cnt(a)}</button>`,x=$('sets').scrollLeft;
   $('sets').innerHTML=S.length>1?b('','Todas las series',C)+S.map(s=>b(s,s,C.filter(c=>c.set==s))).join('')+X.map(s=>b(s,'Aparte: '+s,T.filter(c=>c.set==s),' title="No cuenta para completar la colección"')).join(''):'';$('sets').scrollLeft=x;
@@ -1106,7 +1069,7 @@ function telas(nueva){$('L').querySelectorAll('.g').forEach(g=>{const S=g.queryS
 function ver(c,dir=0){
   const antes=carta;carta=c;$('L').querySelector('.k.sel')?.classList.remove('sel');$('p').querySelectorAll('button').forEach(b=>b.disabled=!c);if(!c){$('card').innerHTML='';$('t').textContent='';return}
   cel(c)?.classList.add('sel');if(antes!=c||!$('card').firstChild)$('card').innerHTML=img(c,media)+(c.ref?`<i>${esc(c.ref)}</i>`:'');
-  $('nota').textContent=c.note||'';$('nm').textContent=c.num||'';$('t').textContent=c.name;$('t').classList.toggle('lar',c.name.length>16);$('d').children[0].textContent=[c.set,c.num?'n.º '+c.num:''].filter(Boolean).join(' · ');$('d').children[1].textContent=col().guia?'':usd(c.price);
+  $('t').textContent=c.name;$('t').classList.toggle('lar',c.name.length>16);$('d').children[0].textContent=[c.set,c.num?'n.º '+c.num:''].filter(Boolean).join(' · ');$('d').children[1].textContent=col().guia?'':usd(c.price);
   $('ok').textContent=txt(c);$('ok').className='big'+(has(c)?' on':want(c)?' wa':'');$('bq').style.visibility=has(c)?'hidden':'';$('bq').setAttribute('aria-pressed',want(c));
   if(dir&&!calm)G.fromTo('#card',{x:dir*60,rotationY:dir*22,opacity:.2},{x:0,rotationY:0,opacity:1,duration:.4,ease:'power3.out',overwrite:true});
 }
@@ -1118,15 +1081,14 @@ function poner(c,g,w,mudo){ // g: la tengo; w: por comprar
   if(g)st.got[K]=1;else delete st.got[K];if(w&&!g)st.want[K]=1;else delete st.want[K];save();stats();numero(a);ver(c);
   if(!mudo)aviso(g?`${c.name}: la tenés`:w?`${c.name}: por comprar`:g0?`${c.name}: vuelve a faltar`:`${c.name}: ya no está por comprar`,()=>poner(c,g0,w0,1));
   const fin=()=>{if(col().cards.includes(c)==false)return;if(f!='all'){grid();return}const e=cel(c);if(!e)return;e.classList.toggle('on',has(c));e.classList.toggle('wa',want(c));const s=e.closest('section');if(s.dataset.set)s.querySelector('small').textContent=avance(s.dataset.set);telas(has(c)&&!g0?e:null);
-    if(g&&!g0&&!calm&&col().topps&&col().piel!='memoria'){const o=document.createElement('span');o.className='foil';e.append(o);G.fromTo(o,{'--fx':'-70%'},{'--fx':'70%',duration:.9,ease:'power1.inOut',onComplete:()=>o.remove()})}
-    if(g&&!g0&&!calm&&col().piel=='boveda')G.to(document.documentElement,{'--dial':(dial+=36)+'deg',duration:1.3,ease:'back.inOut(1.6)'});
+    if(g&&!g0&&!calm&&col().topps){const o=document.createElement('span');o.className='foil';e.append(o);G.fromTo(o,{'--fx':'-70%'},{'--fx':'70%',duration:.9,ease:'power1.inOut',onComplete:()=>o.remove()})}
     if(g&&!g0&&!calm)G.fromTo(e,{scale:1.45},{scale:1,duration:.6,ease:'elastic.out(1,.5)',clearProps:'transform'})};
   const r=e?.getBoundingClientRect(),m0=$('card').querySelector('img');if(!g||g0||calm||quick||!r||!m0||c.crop||r.bottom<0||r.top>innerHeight)return fin();
   const m=m0.cloneNode();m.className='fly';m.removeAttribute('style');document.body.append(m);G.fromTo(m,{left:r0.left,top:r0.top,width:r0.width,height:r0.height},{left:r.left,top:r.top,width:r.width,height:r.height,keyframes:{rotation:[0,-9,0]},duration:.55,ease:'power3.in',onComplete(){m.remove();fin()}});
 }
 let dial=0;const marcar=c=>poner(c,!has(c),false),querer=c=>poner(c,false,!want(c));
 // Cada colección con su aspecto: las de Spider-Man, el mural rojo de siempre; las de Topps, el color de su insert.
-function vestir(){const c=col(),R=document.documentElement,V={'--red':0,'--onp':1,'--bg':2};if(c.topps)R.dataset.tema='topps';else delete R.dataset.tema;if(c.piel)R.dataset.piel=c.piel;else delete R.dataset.piel;const tx=c.topps&&!c.piel&&c.id.startsWith('ma26-');R.toggleAttribute('data-tx',!!tx);if(tx)R.style.setProperty('--tx',`url("fotos/t-${c.id.slice(5)}.webp")`);for(const v in V)c.topps?R.style.setProperty(v,'#'+c.color[V[v]]):R.style.removeProperty(v);
+function vestir(){const c=col(),R=document.documentElement,V={'--red':0,'--onp':1,'--bg':2};if(c.topps)R.dataset.tema='topps';else delete R.dataset.tema;if(c.piel)R.dataset.piel=c.piel;else delete R.dataset.piel;for(const v in V)c.topps?R.style.setProperty(v,'#'+c.color[V[v]]):R.style.removeProperty(v);
   if(c.apaisada){R.style.setProperty('--kar','1.41');R.style.setProperty('--km','190px');R.style.setProperty('--kn','2')}else for(const v of['--kar','--km','--kn'])R.style.removeProperty(v);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',c.topps?'#'+c.color[0]:'#d9121f')}
 function draw(){
@@ -1361,7 +1323,7 @@ draw();entrar();document.fonts?.ready.then(()=>telas());programar(0);
 }
 </script>
 <script>{
-const V='47be950425';let busy=0;
+const V='ee8a6eaf51';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
