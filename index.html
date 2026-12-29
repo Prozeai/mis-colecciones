@@ -72,7 +72,10 @@ dialog input,dialog textarea{min-height:46px;padding:9px 13px;border:0;border-ra
 #box[open]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);width:96vw}#box{--mh:92dvh}
 #box .bi{background:#050508;display:grid;place-items:center;min-height:200px}#box .bi>img{max-width:100%;max-height:var(--mh);display:block}#box .cr{display:block;position:relative;overflow:hidden;width:min(100%,calc(var(--mh)*var(--ar)));aspect-ratio:var(--ar)}
 .side{padding:26px;display:flex;flex-direction:column;gap:14px}.side h2{font-size:46px;overflow-wrap:anywhere}.side p{color:var(--dim)}.side .pr{font-size:30px;color:var(--ink);font-weight:600}.row{display:flex;gap:10px}.side .row{margin-top:auto}.row button{flex:1}
-#add{width:640px}#add form{padding:24px;display:grid;gap:14px}#add h2{font-size:36px}#add label{display:grid;gap:6px}#add textarea{min-height:170px;font-size:16px}#add p{color:var(--dim)}
+#add{width:640px}#add form{padding:24px;display:grid;gap:14px}#add h2{font-size:36px}#add label{display:grid;gap:6px}#add textarea{min-height:170px;font-size:16px}#add p{color:var(--dim)}#add .row button{flex:1}#add #n1,#add #n2{background:var(--red)}#add [hidden]{display:none}
+#np{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}#np img{width:84px;height:112px;object-fit:cover;border-radius:5px;background:var(--up)}#np>div{display:grid;gap:10px;justify-items:start}#np .go{width:100%}#np p{color:var(--ink)}
+#nr{display:grid;gap:4px;max-height:44dvh;overflow-y:auto;scrollbar-width:none}.gu{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0}.gu span{width:46px;height:64px;border-radius:4px;background:var(--up);overflow:hidden}.gu img{width:100%;height:100%;object-fit:cover;display:block}.gu b{font-weight:600;line-height:1.25;display:block}.gu p{font-size:15px}
+#am summary{cursor:pointer;font-weight:600;padding:9px 0}#am[open]{display:grid;gap:12px}
 @media(max-width:720px){#box[open]{grid-template-columns:minmax(0,1fr);overflow:auto}#box{--mh:50dvh}.side{padding:14px 16px;gap:8px}.side h2{font-size:32px}.side .pr{font-size:24px}}
 .seg{display:flex;gap:6px}.it .seg button{flex:1;padding-inline:12px}.it .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -117,8 +120,13 @@ dialog input,dialog textarea{min-height:46px;padding:9px 13px;border:0;border-ra
 </style>
 <dialog id="cam" aria-labelledby="ct"><div class="ch"><h2 id="ct"></h2><p id="cp" role="status"></p></div><div class="cb" id="cb"></div><div class="cf"><button id="cx">Cancelar</button><button id="cy" class="ok" hidden></button></div></dialog>
 <input type="file" id="ff" accept="image/*" multiple hidden>
-<dialog id="add"><form id="af"><h2>Nueva colección</h2><label>Nombre<input id="an" required maxlength="80"></label>
-<label>Cartas, una por línea<textarea id="at" required placeholder="Spider-Man #1 | 7.25 | https://…/imagen.jpg"></textarea></label><p>Formato: nombre | precio en dólares | enlace de la imagen. El precio y la imagen son opcionales.</p><p id="ae" role="alert"></p><div class="row"><button>Crear colección</button><button type="button" id="ac">Cancelar</button></div></form></dialog>
+<dialog id="add"><form id="af"><h2>Nueva colección</h2><label>Nombre de la colección<input id="an" maxlength="80" autocomplete="off" placeholder="Spider-Man Premium 1996"></label>
+<div class="row"><button type="button" id="n1">Sacar foto</button><button type="button" id="n2">Elegir una foto</button></div>
+<input type="file" id="nc" accept="image/*" capture="environment" hidden><input type="file" id="ng" accept="image/*" hidden>
+<div id="np" hidden><img id="ni" alt="Tu foto"><div><p id="ns" role="status"></p><div class="go"><i id="nb"></i></div><button type="button" id="nq">Quitar foto</button></div></div>
+<div id="nr"></div>
+<details id="am"><summary>Cargarla a mano</summary><label>Cartas, una por línea<textarea id="at" placeholder="Spider-Man #1 | 7.25 | https://…/imagen.jpg"></textarea></label><p>Formato: nombre | precio en dólares | enlace de la imagen. El precio y la imagen son opcionales.</p><p id="ae" role="alert"></p><button>Crear colección</button></details>
+<button type="button" id="ac">Cerrar</button></form></dialog>
 <script>
 {
 // Lista oficial completa (wiki de Marvel Collectible Cards y House of Checklists), revisada el 28/12/2026.
@@ -694,9 +702,9 @@ const FOTO38='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4QA6RXhpZgAATU0
 const otras={id:'otras',corto:'Otras',name:'Cartas de otras colecciones',when:'29/12/2026',cards:DATAO.split('\n').map(l=>{const [s,n,name,p,u,im,t]=l.split('|');
   return{id:s=='z'?'z0':s+n,set:SNO[s],num:+n,name,price:p?+p:null,img:im=='foto'?FOTO38:im[0]=='s'?'https://spiderfan.org/images/title/cards/'+im.slice(2)+'.jpg':IMG+im.slice(2)+'/1600.jpg',alt:'',url:u?'https://www.pricecharting.com/game/'+PCO[s]+u:'',ref:'',note:t?'Tema: '+t:'',crop:null}})};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=v=>v==null?'Sin precio':'US$ '+v.toFixed(2),KEY='mis-colecciones-v1';
-let st={got:{},want:{},own:[],col:'ultra95',sort:'num'},f='all',set='',list=[],cur=0;
+let st={got:{},want:{},own:[],on:[],col:'ultra95',sort:'num'},f='all',set='',list=[],cur=0;
 const say=t=>aviso(t);
-const merge=o=>{if(o&&typeof o=='object'){if(o.got&&typeof o.got=='object')st.got=o.got;if(o.want&&typeof o.want=='object')st.want=o.want;if(Array.isArray(o.own))st.own=o.own.filter(c=>c&&c.id&&Array.isArray(c.cards));if(typeof o.col=='string')st.col=o.col;if(['num','hi','lo','az'].includes(o.sort))st.sort=o.sort}};
+const merge=o=>{if(o&&typeof o=='object'){if(o.got&&typeof o.got=='object')st.got=o.got;if(o.want&&typeof o.want=='object')st.want=o.want;if(Array.isArray(o.own))st.own=o.own.filter(c=>c&&c.id&&Array.isArray(c.cards));if(Array.isArray(o.on))st.on=o.on;if(typeof o.col=='string')st.col=o.col;if(['num','hi','lo','az'].includes(o.sort))st.sort=o.sort}};
 try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}
 // Cartas marcadas cuando la app se abría con Edge (28/12/2026): se suman una sola vez al abrirla en otro navegador.
 try{if(!localStorage.getItem('mis-colecciones-de-edge')){'ref65f6971674357ce2719a26e0df0dc609dca11c9964c0ab3259b7ef8a8e06913e corravsyb2pgxdlvlvrq ref58925ae39ba6668f05ed9032a8cc1cd523188d1a701dfd753ca9c8e990ebdcb4 corr5voripyoh73h3num ref8fa9dd4a1e00e83502e9321f46ec06fa00fc3e4347ea1d9b579d2993bca6b37d aljdikz62uvnxxul ref02881e26c779ca9adc95349520621dc66d5756a7d38db5521248d5d55b10b1dc corrgpeqllewtryvumjc refc6612aea07cb9d18cdf8323c536087d0a6795ae39fcfe801ab42fd31381338a1 ref32590a87e18625e9fee3d7b547946a818222b65c77a8159f3c50ed5d4fc9f773 beb73b5844036c31b54cb6e2ff7942affe63154037c61e909e540de781400eb5 corrfaquvvpmbd77audo'.split(' ').forEach(i=>st.got['ultra95/'+i]=1);localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-de-edge','1')}}catch{}
@@ -711,8 +719,8 @@ try{if(!localStorage.getItem('mis-colecciones-por-comprar-3')){otras.cards.forEa
 // La Hobgoblin del vendedor es la promo de cartón, no la Golden Web 3.
 try{if(!localStorage.getItem('mis-colecciones-por-comprar-4')){const g='ultra95/ref91971d22be146b4e5ea81ddd1528ad204f02c90479192a59a95dd2b154000770',p='ultra95/promo-hobgoblin';if(st.want[g]&&!st.got[p]){delete st.want[g];st.want[p]=1}localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-4','1')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
-// spider94 y otras: sacadas a pedido de Facu (29/12/2026), no las compra. Para que vuelvan: [spider,spider94,otras].
-const FIJAS=[spider],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
+// spider94 y otras: sacadas a pedido de Facu (29/12/2026), no las compra. La de 1994 vuelve si la suma desde "+ Nueva" (st.on), con sus marcas.
+const FIJAS=[spider],all=()=>[spider,...(st.on.includes('spider94')?[spider94]:[]),...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
 const txt=c=>has(c)?'La tengo ✓':want(c)?'Ya la compré':'La conseguí';
 const label=c=>c.num?'#'+c.num:'';
 // Series aparte: se ven y se marcan, pero no cuentan para completar la colección (pedido de Facu, 29/12/2026).
@@ -727,7 +735,7 @@ const cuentan=()=>col().cards.filter(c=>!extra(c)),falta=()=>cuentan().filter(c=
 function numero(a){const b=falta(),E=document.querySelectorAll('.n');if(calm||a==null||a==b){E.forEach(e=>e.textContent=b);return}const o={v:a};G.to(o,{v:b,duration:.5,onUpdate:()=>E.forEach(e=>e.textContent=Math.round(o.v))})}
 function stats(){
   const T=col().cards,C=cuentan(),g=C.filter(has),W=T.filter(want),sum=a=>'US$ '+a.reduce((t,c)=>t+(c.price||0),0).toFixed(2);
-  $('st').innerHTML=`Tenés <b>${g.length} de ${C.length}</b> (${sum(g)}). Lo que falta: <b>${sum(C.filter(c=>!has(c)))}</b>${W.length?`. Por comprar: <b>${sum(W)}</b>`:''}`;
+  $('st').innerHTML=col().guia?`Tenés <b>${g.length} de ${C.length}</b>${W.length?`. Por comprar: <b>${W.length}</b>`:''}`:`Tenés <b>${g.length} de ${C.length}</b> (${sum(g)}). Lo que falta: <b>${sum(C.filter(c=>!has(c)))}</b>${W.length?`. Por comprar: <b>${sum(W)}</b>`:''}`;
   $('seg').querySelector('[data-f=want]').textContent='Por comprar'+(W.length?' '+W.length:'');
   const S=[...new Set(C.map(c=>c.set))].filter(Boolean),X=[...new Set(T.filter(extra).map(c=>c.set))],cnt=a=>`<span>${a.filter(has).length}/${a.length}</span>`,b=(s,t,a,m='')=>`<button data-s="${esc(s)}" aria-pressed="${s==set}"${m}>${esc(t)}${cnt(a)}</button>`,x=$('sets').scrollLeft;
   $('sets').innerHTML=S.length>1?b('','Todas las series',C)+S.map(s=>b(s,s,C.filter(c=>c.set==s))).join('')+X.map(s=>b(s,'Aparte: '+s,T.filter(c=>c.set==s),' title="No cuenta para completar la colección"')).join(''):'';$('sets').scrollLeft=x;
@@ -756,7 +764,7 @@ function telas(nueva){$('L').querySelectorAll('.g').forEach(g=>{const S=g.queryS
 function ver(c,dir=0){
   const antes=carta;carta=c;$('L').querySelector('.k.sel')?.classList.remove('sel');$('p').querySelectorAll('button').forEach(b=>b.disabled=!c);if(!c){$('card').innerHTML='';$('t').textContent='';return}
   cel(c)?.classList.add('sel');if(antes!=c||!$('card').firstChild)$('card').innerHTML=img(c,media)+(c.ref?`<i>${esc(c.ref)}</i>`:'');
-  $('t').textContent=c.name;$('t').classList.toggle('lar',c.name.length>16);$('d').children[0].textContent=[c.set,c.num?'n.º '+c.num:''].filter(Boolean).join(' · ');$('d').children[1].textContent=usd(c.price);
+  $('t').textContent=c.name;$('t').classList.toggle('lar',c.name.length>16);$('d').children[0].textContent=[c.set,c.num?'n.º '+c.num:''].filter(Boolean).join(' · ');$('d').children[1].textContent=col().guia?'':usd(c.price);
   $('ok').textContent=txt(c);$('ok').className='big'+(has(c)?' on':want(c)?' wa':'');$('bq').style.visibility=has(c)?'hidden':'';$('bq').setAttribute('aria-pressed',want(c));
   if(dir&&!calm)G.fromTo('#card',{x:dir*60,rotationY:dir*22,opacity:.2},{x:0,rotationY:0,opacity:1,duration:.4,ease:'power3.out',overwrite:true});
 }
@@ -775,14 +783,14 @@ function poner(c,g,w,mudo){ // g: la tengo; w: por comprar
 const marcar=c=>poner(c,!has(c),false),querer=c=>poner(c,false,!want(c));
 function draw(){
   $('cols').innerHTML=all().map(c=>`<button class="big" data-c="${esc(c.id)}" title="${esc(c.name)}" aria-pressed="${c==col()}">${esc(c.corto||c.name)}</button>`).join('')+'<button id="new">+ Nueva</button>';
-  $('sort').value=st.sort;$('del').hidden=FIJAS.includes(col());$('fo').hidden=col()==spider94||col()==otras;
+  $('sort').value=st.sort;$('del').hidden=FIJAS.includes(col());$('fo').hidden=col()!=spider;
   for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.f==f);
-  $('foot').textContent=FIJAS.includes(col())?`${col().name}. Precios "Ungraded" en dólares, tomados de PriceCharting el ${col().when}. Las cartas sin precio no suman en los totales.`:col().name+'. Precios cargados por vos.';
+  $('foot').textContent=col().guia?`${col().name}. Lista y fotos de spiderfan.org. No tiene precios.`:[spider,spider94].includes(col())?`${col().name}. Precios "Ungraded" en dólares, tomados de PriceCharting el ${col().when}. Las cartas sin precio no suman en los totales.`:col().name+'. Precios cargados por vos.';
   stats();numero();grid();if(!list.includes(carta)&&(list.length||!col().cards.includes(carta)))ver(list.find(c=>!has(c))||list[0]||col().cards[0]||null);else ver(carta);
 }
-function grande(){const c=carta;$('bw').innerHTML=img(c,x=>x);$('bn').textContent=c.name;$('bs').textContent=[label(c),c.set].filter(Boolean).join(' · ');$('bp').textContent=usd(c.price);$('bx').textContent=c.note||'';$('bx').hidden=!c.note;
+function grande(){const c=carta;$('bw').innerHTML=img(c,x=>x);$('bn').textContent=c.name;$('bs').textContent=[label(c),c.set].filter(Boolean).join(' · ');$('bp').textContent=col().guia?'':usd(c.price);$('bx').textContent=c.note||'';$('bx').hidden=!c.note;
   $('bl').innerHTML=c.url?`<a target="_blank" rel="noopener" href="${esc(c.url)}">Ver en PriceCharting</a>`:'';if(!$('box').open)$('box').showModal();$('box').scrollTop=0}
-$('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='new'){$('ae').textContent='';$('add').showModal();return}st.col=b.dataset.c;set='';f='all';$('q').value='';save();draw();entrar()};
+$('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='new'){limpiarNueva();$('ae').textContent='';$('add').showModal();sugerir();return}st.col=b.dataset.c;set='';f='all';$('q').value='';save();draw();entrar()};
 $('sets').onclick=e=>{const b=e.target.closest('button');if(b){set=b.dataset.s;draw()}};
 $('seg').onclick=e=>{if(e.target.dataset.f){f=e.target.dataset.f;draw()}};
 $('q').oninput=()=>{grid();if(list.length&&$('q').value)ver(list[0])};$('sort').onchange=e=>{st.sort=e.target.value;save();grid()};
@@ -803,14 +811,15 @@ window.onkeydown=e=>{const q=e.target==$('q');if($('box').open){if(e.key=='Arrow
 let rz,ancho=innerWidth;window.onresize=()=>{if(innerWidth==ancho)return;ancho=innerWidth;clearTimeout(rz);rz=setTimeout(()=>telas(),150)};
 function entrar(){if(calm)return;const K=[...$('L').querySelectorAll('.k')].slice(0,120);if(K.length)G.from(K,{opacity:0,scale:.6,duration:.4,stagger:{amount:.5,from:'random'},clearProps:'opacity,transform'});G.from('.n',{yPercent:60,opacity:0,duration:.7,ease:'expo.out',clearProps:'all'})}
 $('ac').onclick=()=>$('add').close();
-$('af').onsubmit=e=>{e.preventDefault();const id='c'+Date.now().toString(36),cards=[];let bad='';
+$('af').onsubmit=e=>{e.preventDefault();if(!$('am').open){$('an').blur();return}if(!$('an').value.trim()){$('ae').textContent='Escribí el nombre de la colección.';return}const id='c'+Date.now().toString(36),cards=[];let bad='';
   $('at').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach((l,i)=>{const [n,p='',u='']=l.split('|').map(x=>x.trim()),v=p.replace(/[$\s]/g,'').replace(',','.');
     if(!n||(v&&!(+v>=0))||(u&&!/^https:\/\//.test(u)))bad=bad||`Revisá la línea ${i+1}: "${l.slice(0,60)}"`;
     const m=n.match(/#(\d+)\s*$/);cards.push({id:'k'+i,set:'',num:m?+m[1]:0,name:n.replace(/\s*#\d+\s*$/,'')||n,price:v?+v:null,img:u})});
   if(bad||!cards.length){$('ae').textContent=bad||'Agregá al menos una carta.';return}
-  st.own.push({id,name:$('an').value.trim(),cards});st.col=id;set='';f='all';$('q').value='';save();$('af').reset();$('add').close();draw()};
+  st.own.push({id,name:$('an').value.trim(),cards});st.col=id;set='';f='all';$('q').value='';save();$('add').close();draw()};
 let sure=0;
 $('del').onclick=()=>{if(Date.now()-sure>5000){sure=Date.now();say('Tocá otra vez "Borrar esta colección" para confirmar. No se puede deshacer.');return}
+  if(col()==spider94){st.on=[];st.col='ultra95';sure=0;save();draw();say('Colección sacada. Si la volvés a agregar, aparece con tus marcas.');return}
   const id=col().id;st.own=st.own.filter(c=>c.id!=id);for(const x in st.got)if(x.startsWith(id+'/'))delete st.got[x];for(const x in st.want)if(x.startsWith(id+'/'))delete st.want[x];st.col='ultra95';sure=0;save();draw();say('Colección borrada.')};
 $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:'application/json'}));a.download='mis-colecciones-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('imp').onclick=()=>$('file').click();
@@ -829,8 +838,8 @@ const area=q=>Math.abs(q.reduce((t,a,i)=>{const b=q[(i+1)%4];return t+a[0]*b[1]-
 const dentro=(p,q)=>{let c=0;for(let i=0,j=3;i<4;j=i++)if((q[i][1]>p[1])!=(q[j][1]>p[1])&&p[0]<(q[j][0]-q[i][0])*(p[1]-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c;return c};
 const centro=q=>[(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4];
 /* refs: [{id,w,h,p:[[x,y]],d:Uint8Array}] */
-async function buscar(cv,canvas,refs,avance=()=>{},corta=()=>false){
-  const img=cv.imread(canvas),Q=puntos(cv,img,9000,8);const bf=new cv.BFMatcher(cv.NORM_HAMMING,false),H=[];
+async function buscar(cv,canvas,refs,avance=()=>{},corta=()=>false,max=9000){
+  const img=cv.imread(canvas),Q=puntos(cv,img,max,8);const bf=new cv.BFMatcher(cv.NORM_HAMMING,false),H=[];
   const intento=(r,tapado)=>{const d=cv.matFromArray(r.p.length,32,cv.CV_8U,r.d),mm=new cv.DMatchVectorVector();bf.knnMatch(d,Q.d,mm,3);
     const a=[],b=[];for(let i=0;i<mm.size();i++){const v=mm.get(i);if(v.size()<2)continue;const x=v.get(0),y=v.get(1);const z=v.size()>2?v.get(2):y,uno=x.distance<.82*y.distance,dos=!uno&&y.distance<.8*z.distance;if(x.distance<72&&(uno||dos))for(const m of uno?[x]:[x,y]){const p=Q.p[m.trainIdx];if(tapado&&tapado(p))continue;a.push(...r.p[m.queryIdx]);b.push(...p)}}
     d.delete();mm.delete();const n=a.length/2;if(n<6)return null;
@@ -913,11 +922,57 @@ $('cb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.cl
   if(b.dataset.a=='saca'){i.bu=false;i.si=false;pintar(n)}
   if(b.dataset.a=='si'){i.si=true;pintar(n)}};
 $('cy').onclick=()=>{const n=cuantas();for(const i of IT)if(i.si){st.got['ultra95/'+i.c.id]=1;delete st.want['ultra95/'+i.c.id]}save();$('cam').close();st.col='ultra95';set='';f='yes';$('q').value='';draw();say(`Listo: ${n} carta${n>1?'s':''} más.`);window.scrollTo({top:0})};
+// ---- Colección nueva: se busca por nombre y/o con una foto en la guía (guia.js: listas de spiderfan.org; guia-huellas.js: dibujos para reconocerlas) ----
+const SF='https://spiderfan.org/images/title/cards/',ULTRA=['ultra95',spider.name,'Ultra 1995',spider.cards.map(c=>[c.id,c.num,c.name,c.set,''])];
+let guiaListo=null,huListo=null,nt=0,HALL=null; // HALL: lo que se reconoció en la foto, colección -> {ok, cartas}
+const guia=()=>guiaListo||(guiaListo=guion('guia.js?v=540bd850').then(()=>[...GUIA,ULTRA].sort((a,b)=>año(a)-año(b))).catch(e=>{guiaListo=null;throw e}));
+const año=g=>+(g[1].match(/(19|20)\d\d/)||[0])[0];
+const huGuia=()=>huListo||(huListo=(async()=>{const P=await preparar();if(!window.GUIAH)await guion('guia-huellas.js?v=d18a6f37');
+  const B=Recon.b64(GUIAH.d),V=new DataView(B.buffer);let o=0;const R=GUIAH.r.map(([id,w,h,n])=>{const p=[];for(let i=0;i<n;i++,o+=4)p.push([V.getUint16(o,true)/100,V.getUint16(o+2,true)/100]);return{id,w,h,p,d:B.slice(o,o+=n*32)}});
+  GUIAH.d='';// de la 1995 alcanza con un punto de cada tres
+  const ral=r=>{const I=r.p.map((_,i)=>i).filter(i=>i%3==0),d=new Uint8Array(I.length*32);I.forEach((i,j)=>d.set(r.d.subarray(i*32,i*32+32),j*32));return{...r,id:'ultra95|'+r.id,p:I.map(i=>r.p[i]),d}};
+  return[...P.R.map(ral),...R]})().catch(e=>{huListo=null;throw e}));
+const llano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g,'').replace(/spider\s*-?\s*man/g,'spiderman').replace(/[^a-z0-9]+/g,' ').trim();
+const puesta=k=>k=='ultra95'?spider:k=='1994_fleer_bagley'?(st.on.includes('spider94')?spider94:null):st.own.find(c=>c.id=='g-'+k);
+const carta1=(g,i)=>g[3].find(c=>c[4]==i||c[0]==i);
+async function sugerir(){const yo=++nt;let G;try{G=await guia()}catch{if(yo==nt)$('nr').innerHTML='<p>No pude abrir la guía. Fijate que haya internet y probá de nuevo.</p>';return}if(yo!=nt)return;
+  const T=llano($('an').value).split(' ').filter(t=>t&&!/^(de|la|el|las|los|cartas?|coleccion|the|of)$/.test(t));let L=[];
+  if(T.length){const P=G.map(g=>{const h=llano(g.slice(0,3).join(' ')+' '+[...new Set(g[3].map(c=>c[3]))].join(' ')).split(' ');return[T.reduce((s,t)=>s+(h.some(w=>w.startsWith(t))?t=='spiderman'?.1:1:0),0),g]}),m=Math.max(...P.map(p=>p[0]));L=m?P.filter(p=>p[0]>=m-.05).map(p=>p[1]):[]}
+  else if(!HALL)L=G;
+  const H=HALL?Object.keys(HALL).map(k=>G.find(g=>g[0]==k)).filter(Boolean).sort((a,b)=>L.includes(b)-L.includes(a)||HALL[b[0]].ok-HALL[a[0]].ok):[];L=[...H,...L.filter(g=>!H.includes(g))];
+  $('nr').innerHTML=L.map(g=>{const h=HALL?.[g[0]],c=h?carta1(g,h.c[0]):g[3].find(c=>c[4]),u=g[0]=='ultra95'?chica(((h&&spider.cards.find(x=>x.id==h.c[0]))||spider.cards[0]).img):c?SF+g[0]+'/'+c[4]:'';
+    return`<div class="gu"><span>${u?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" alt="">`:''}</span><div><b>${esc(g[1])}</b><p>${h?`En tu foto: ${esc(h.c.slice(0,3).map(i=>{const x=carta1(g,i);return x[2]+(x[1]?' '+x[1]:'')}).join(', '))}${h.c.length>3?` y ${h.c.length-3} más`:''}`:g[0]=='ultra95'?'338 cartas':g[3].length+(g[3].length==1?' carta':' cartas')}</p></div><button type="button" data-g="${g[0]}">${puesta(g[0])?'Abrir':'Agregar'}</button></div>`}).join('')||'<p>Esa colección no está en la guía. Por ahora tiene las de Spider-Man, de 1989 a 2013. Podés cargarla a mano acá abajo.</p>'}
+function sumar(k,G){const g=G.find(g=>g[0]==k),h=HALL?.[k];let c=puesta(k);const nueva=!c;
+  if(!c){if(k=='1994_fleer_bagley'){st.on.push('spider94');c=spider94;
+      // las "por comprar" de 1994 se cancelaron el 29/12/2026: la primera vez que se suma, arranca sin ellas
+      try{if(!localStorage['mis-colecciones-94-limpia']){for(const x in st.want)if(x.startsWith('spider94/'))delete st.want[x];localStorage['mis-colecciones-94-limpia']=1}}catch{}}
+    else st.own.push(c={id:'g-'+k,guia:1,corto:g[2],name:g[1],cards:g[3].map(([id,num,name,set,i])=>({id,num,name,set,price:null,img:i?SF+k+'/'+i:''}))})}
+  st.col=c.id;set='';f='all';$('q').value='';save();$('add').close();draw();entrar();window.scrollTo({top:0});
+  const i=h?.c[0],x=i&&c.cards.find(x=>c==spider94?x.img.endsWith('/'+carta1(g,i)[4]):x.id==i);if(x){ver(x);cel(x)?.scrollIntoView({block:'center'})}
+  if(nueva)aviso(`${c.name}: agregada`)}
+let nTurno=0;
+async function fotoNueva(F){if(!F)return;const yo=++nTurno,vivo=()=>yo==nTurno&&$('add').open,di=t=>{if(vivo())$('ns').textContent=t},u=URL.createObjectURL(F);HALL=null;$('np').hidden=false;$('ni').src=u;$('nb').style.transform='scaleX(0)';
+  try{const im=new Image;im.src=u;try{await im.decode()}catch{di('No pude abrir esa foto. Probá con otra.');return}
+    di(huListo?'Buscando en la guía…':'La primera vez tarda más: baja lo que necesita para reconocer las cartas.');await pausa(60);
+    let R;try{R=await huGuia()}catch(e){console.error(e);di('No pude empezar. Fijate que haya internet y probá de nuevo.');return}if(!vivo())return;di('Buscando en la guía…');
+    const bar=x=>{if(vivo())$('nb').style.transform=`scaleX(${x})`};let r=await Recon.buscar(cv,lienzo(im,1100),R,bar,()=>!vivo(),5000);if(!vivo())return;
+    const O={},suma=(id,ok)=>{const n=id.indexOf('|'),k=id.slice(0,n),i=id.slice(n+1),o=O[k]=O[k]||{ok:0,c:[]};o.ok+=ok;if(!o.c.includes(i))o.c.push(i)};
+    r=r.filter(x=>x.ok>=MINOK);for(const x of r){suma(x.id,x.ok);for(const o of x.otras)if(o.ok>=MINOK&&o.ok>x.ok*.5&&o.id.split('|')[0]!=x.id.split('|')[0])suma(o.id,o.ok)}
+    HALL=r.length?O:null;bar(1);di(r.length?r.length==1?'Reconocí 1 carta.':`Reconocí ${r.length} cartas.`:'No la reconocí. Probá con la carta entera, más luz y sin reflejos, o escribí el nombre.');sugerir()
+  }catch(e){console.error(e);di('Algo falló al mirar la foto. Probá de nuevo.')}finally{if(!vivo()||yo!=nTurno)URL.revokeObjectURL(u)}}
+const MINOK=9; // medido con fotos reales: las buenas dan 9 o más
+$('n1').onclick=()=>$('nc').click();$('n2').onclick=()=>$('ng').click();$('n1').hidden=!matchMedia('(pointer:coarse)').matches;
+for(const i of['nc','ng'])$(i).onchange=e=>{const F=e.target.files[0];e.target.value='';fotoNueva(F)};
+$('nq').onclick=()=>{nTurno++;HALL=null;$('np').hidden=true;$('ni').removeAttribute('src');sugerir()};
+$('an').oninput=sugerir;$('nr').onclick=async e=>{const b=e.target.closest('button');if(b)sumar(b.dataset.g,await guia())};
+$('nr').addEventListener('error',e=>e.target.remove(),true);
+function limpiarNueva(){nTurno++;nt++;HALL=null;$('af').reset();$('am').open=false;$('np').hidden=true;$('ni').removeAttribute('src');$('nr').innerHTML=''}
+$('add').onclose=limpiarNueva;
 draw();entrar();document.fonts?.ready.then(()=>telas());
 }
 </script>
 <script>{
-const V='7315669888';let busy=0;
+const V='8a58f83d42';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
