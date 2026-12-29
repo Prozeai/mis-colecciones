@@ -996,7 +996,7 @@ topps.push({id:'bt27-gold-vault',corto:'Gold Vault',name:'Topps FC Barcelona 202
 10|Lionel Messi|11.99|lionel-messi`.split('\n').map(l=>{const[n,j,p,u]=l.split('|');return{id:'gv-'+n,num:+n,name:j,set:'Gold Vault',price:p?+p:null,alt:'',ref:'',note:'',crop:null,img:`fotos/gv-${n}.webp`,url:`https://www.sportscardspro.com/game/soccer-cards-2026-topps-fc-barcelona-collector-tin-gold-vault-limited-edition/${u}-gv-${n}`}})});
 // Marvel "Got Milk?" 1999 (Super Heroes Milk Mustache): lista de nslists.com; escaneos de andertoons en Flickr (CC BY 2.0). Sin numerar. Cada tres arman una escena. id|personaje|escena|foto.
 topps.push({id:'mv99-got-milk',corto:'Got Milk?',name:'Marvel Got Milk? 1999',guia:1,topps:1,mundo:'spider',piel:'leche',color:['f7f4ec','121212','101013'],gusto:[],
-  pie:'Nueve cartas sin número. Escaneos de andertoons (Flickr, CC BY 2.0). No tiene precios.',
+  pie:'Cartas sin número. Escaneos de andertoons (Flickr, CC BY 2.0). No tiene precios.',
   cards:`venom|Venom|0|2584/4141601352_d73cc2b48b
 spider-man|Spider-Man|0|2700/4140841053_9f3eed8b0a
 daredevil|Daredevil|0|2520/4141583142_3e12af45a8
@@ -1007,6 +1007,8 @@ a-next|A-Next|2|2514/4141576304_1667bb12cf
 spider-girl|Spider-Girl|2|2676/4141595536_743179b04e
 doctor-doom|Doctor Doom|2|2605/4140828129_2bb6895184`.split('\n').map(l=>{const[id,n,g,u]=l.split('|');return{id,num:0,name:n,set:'Got Milk?',price:null,alt:'',url:'',ref:'',crop:null,img:`https://live.staticflickr.com/${u}_b.jpg`,
     note:['Venom, Spider-Man y Daredevil juntas arman una sola escena, de Steve Rude.','Hulk, Captain America y She-Hulk juntas arman una sola escena, de Andy Kubert.','A-Next, Spider-Girl y Doctor Doom juntas arman una sola escena, de Adam Kubert.'][g]}})});
+// Las siluetas "Ultra Rare Card!": la del medio de cada tira de tres que venía en los cómics. Enderezadas de fotos de eBay, en fotos/.
+[['spider-man','Spider-Man','Venom y Daredevil'],['captain-america','Captain America','Hulk y She-Hulk'],['spider-girl','Spider-Girl','A-Next y Doctor Doom']].forEach(([id,n,v],i)=>topps.find(c=>c.id=='mv99-got-milk').cards.push({id:'ur-'+id,num:0,name:n+' (silueta)',set:'Ultra Rare',price:null,alt:'',url:'',ref:'',crop:null,img:`fotos/gm-ur-${i+1}.webp`,note:`Venía en los cómics, en el medio de la tira con ${v}.`}));
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=v=>v==null?'Sin precio':'US$ '+v.toFixed(2),KEY='mis-colecciones-v1';
 let st={got:{},want:{},own:[],on:[],col:'ultra95',sort:'num'},f='all',set='',list=[],cur=0;
 const say=t=>aviso(t);
@@ -1257,7 +1259,7 @@ const SF='https://spiderfan.org/images/title/cards/',ULTRA=['ultra95',spider.nam
 let guiaListo=null,huListo=null,nt=0,HALL=null; // HALL: lo que se reconoció en la foto, colección -> {ok, cartas}
 const guia=()=>guiaListo||(guiaListo=guion('guia.js?v=540bd850').then(()=>[...GUIA,ULTRA,...topps.map(c=>[c.id,c.name,c.corto,c.cards.map(x=>[x.id,x.num,x.name,x.set,x.img])])].sort((a,b)=>año(a)-año(b))).catch(e=>{guiaListo=null;throw e}));
 const año=g=>+(g[1].match(/(19|20)\d\d/)||[0])[0];
-const huGuia=()=>huListo||(huListo=(async()=>{const P=await preparar();if(!window.GUIAH)await guion('guia-huellas.js?v=16d61416');
+const huGuia=()=>huListo||(huListo=(async()=>{const P=await preparar();if(!window.GUIAH)await guion('guia-huellas.js?v=bfab1e32');
   const B=Recon.b64(GUIAH.d),V=new DataView(B.buffer);let o=0;const R=GUIAH.r.map(([id,w,h,n])=>{const p=[];for(let i=0;i<n;i++,o+=4)p.push([V.getUint16(o,true)/100,V.getUint16(o+2,true)/100]);return{id,w,h,p,d:B.slice(o,o+=n*32)}});
   GUIAH.d='';// de la 1995 alcanza con un punto de cada tres
   const ral=r=>{const I=r.p.map((_,i)=>i).filter(i=>i%3==0),d=new Uint8Array(I.length*32);I.forEach((i,j)=>d.set(r.d.subarray(i*32,i*32+32),j*32));return{...r,id:'ultra95|'+r.id,p:I.map(i=>r.p[i]),d}};
@@ -1342,7 +1344,7 @@ draw();entrar();document.fonts?.ready.then(()=>telas());programar(0);
 }
 </script>
 <script>{
-const V='b0e90be6d1';let busy=0;
+const V='bc2d7367a8';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
