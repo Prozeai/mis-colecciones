@@ -697,6 +697,8 @@ try{if(!localStorage.getItem('mis-colecciones-de-edge')){'ref65f6971674357ce2719
 try{if(!localStorage.getItem('mis-colecciones-fotos-1')){['ref65587adcb6a77a9fc3868784f23b01670375902b509d40f26bbc24025a58ffce','g23','g79'].forEach(i=>st.got['ultra95/'+i]=1);delete st.got['ultra95/corrgpeqllewtryvumjc'];localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-fotos-1','1')}}catch{}
 // Cartas que ofrece el vendedor (fotos del 29/12/2026): entran una sola vez en "Por comprar", sin marcarlas como conseguidas.
 try{if(!localStorage.getItem('mis-colecciones-por-comprar-1')){const K=['ref91971d22be146b4e5ea81ddd1528ad204f02c90479192a59a95dd2b154000770','11c8a4debf79ba33c8d3fd091148af2fe10ed4aa688ff8e616f8e6a8827b48cc'].map(i=>'ultra95/'+i).concat('b145 b109 b146 b113 b115 b133 b93 b87 b107 b9 b45 b47 b55 b33 b64 b34 b35 b57 b127 b18 b23 b31 b17 b13 b142 b99 b71 b66 b124 b111'.split(' ').map(i=>'spider94/'+i));K.forEach(i=>{if(!st.got[i])st.want[i]=1});localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-1','1')}}catch{}
+// Otra foto del vendedor (29/12/2026): 9 comunes de 1995, una sola vez.
+try{if(!localStorage.getItem('mis-colecciones-por-comprar-2')){'kt7rlj5itoub3f7s b5csfzd2i7azvc5d ipvitnnawx4f7qbn refea6a7b4a2efd381a35bc764fb634162e27397edaa583c2f91c0a9982d33c3842 zmnvhbdfjop4cra2 6q7u2aukhwb24zdh m7rekttjlvpdosmd fc7bdht4faf6r3tu bh55jz3kmyk4fntd'.split(' ').forEach(i=>{if(!st.got['ultra95/'+i])st.want['ultra95/'+i]=1});localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem('mis-colecciones-por-comprar-2','1')}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{say('Este navegador no está guardando las marcas. Descargá una copia de seguridad antes de cerrar.')}};
 const FIJAS=[spider,spider94],all=()=>[...FIJAS,...st.own],col=()=>all().find(c=>c.id==st.col)||spider,k=c=>col().id+'/'+c.id,has=c=>!!st.got[k(c)],want=c=>!has(c)&&!!st.want[k(c)];
 const txt=c=>has(c)?'✓ La tengo':want(c)?'Ya la compré':'Marcar como conseguida';
@@ -870,7 +872,7 @@ draw();
 }
 </script>
 <script>{
-const V='b7b4dd7d72';let busy=0;
+const V='fcde10a154';let busy=0;
 const mirar=async()=>{if(busy||document.querySelector('dialog[open]'))return;busy=1;
   try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
     if(/^[0-9a-f]{10}$/.test(v)&&v!==V&&sessionStorage.getItem('ver')!==v){sessionStorage.setItem('ver',v);location.replace('./?v='+v)}}catch{}
